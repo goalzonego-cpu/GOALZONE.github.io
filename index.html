@@ -23,11 +23,8 @@ nav{background:#fff;position:sticky;top:0;z-index:10;border-bottom:1px solid #ee
 .hamburger span{width:22px;height:2px;background:#000;border-radius:2px;display:block}
 .hero-wrap{max-width:1100px;margin:0 auto 28px;padding:0 24px}
 .hero{position:relative;width:100%;height:380px;border-radius:18px;overflow:hidden;background:#111;border:1px solid #1a1a1a}
-.hero img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity.8s}
-.hero img.active{opacity:1}
-.hero-dots{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:2}
-.hero-dots span{width:6px;height:6px;border-radius:100px;background:rgba(255,255,255,.5)}
-.hero-dots span.active{background:#fff;width:18px}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1200') center/cover;animation:heroMove 20s ease-in-out infinite alternate}
+@keyframes heroMove{from{transform:scale(1) translateX(0)}to{transform:scale(1.12) translateX(-1.5%)}}
 .live-ticker-wrap{max-width:1100px;margin:14px auto 28px;padding:0 24px}
 .live-ticker{background:#0a0a0a;border:1px solid #222;border-radius:16px;padding:14px 18px;display:flex;align-items:center;gap:16px;box-shadow:0 8px 30px rgba(225,6,0,0.35), inset 0 0 0 1px rgba(255,255,255,0.05);overflow-x:auto;scrollbar-width:none}
 .live-ticker::-webkit-scrollbar{display:none}
@@ -179,10 +176,7 @@ footer{background:#000;color:#666;text-align:center;padding:40px 20px;border-top
 </div>
 <div class="hero-wrap">
   <div class="hero" id="hero">
-    <img class="active" src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1200">
-    <img src="https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=1200">
-    <img src="https://images.unsplash.com/photo-1579952363873-27f3bfad9c0d?w=1200">
-    <div class="hero-dots" id="dots"><span class="active"></span><span></span><span></span></div>
+    <div class="hero-bg"></div>
   </div>
 </div>
 <div class="section" id="redes"><h2>Redes</h2><p>Síguenos en todas nuestras plataformas para no perderte nada.</p><div class="redes"><a href="https://www.tiktok.com/@goalzone_go" target="_blank">TikTok @goalzone_go</a><a href="#">Instagram</a></div></div>
@@ -229,8 +223,6 @@ const buscadorMobile=document.getElementById('buscadorMobile');
 mobileLupaBtn.addEventListener('click',()=>{searchModal.classList.add('open');setTimeout(()=>buscadorMobile.focus(),100)});
 closeSearch.addEventListener('click',()=>{searchModal.classList.remove('open')});
 searchModal.addEventListener('click',(e)=>{if(e.target===searchModal) searchModal.classList.remove('open')});
-let idx=0;let heroImgs=document.querySelectorAll('#hero img');let heroDots=document.querySelectorAll('#dots span');
-setInterval(()=>{heroImgs[idx].classList.remove('active');heroDots[idx].classList.remove('active');idx=(idx+1)%heroImgs.length;heroImgs[idx].classList.add('active');heroDots[idx].classList.add('active')},3500);
 let idx2=0;let aboutImgs=document.querySelectorAll('#carouselAbout img');let aboutDots=document.querySelectorAll('#dotsAbout span');
 setInterval(()=>{aboutImgs[idx2].classList.remove('active');aboutDots[idx2].classList.remove('active');idx2=(idx2+1)%aboutImgs.length;aboutImgs[idx2].classList.add('active');aboutDots[idx2].classList.add('active')},3000);
 const LIGAS = {"esp.1":"LaLiga","eng.1":"Premier","ger.1":"Bundes","ita.1":"Serie A","fra.1":"Ligue 1","uefa.champions":"Champions"};
