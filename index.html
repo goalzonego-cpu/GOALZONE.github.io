@@ -13,7 +13,7 @@ nav{background:#fff;position:sticky;top:0;z-index:10;border-bottom:1px solid #ee
 .nav-content a{cursor:pointer;font-weight:700;color:#888;font-size:12px;letter-spacing:.8px;text-transform:uppercase;padding:18px 0 16px;border-bottom:2px solid transparent;white-space:nowrap;text-decoration:none}
 .nav-content a.active{color:#000;border-bottom:2px solid transparent}
 .nav-item-wrap{display:flex;align-items:center}
-#compSelect{background:#fff;color:#000;font-weight:800;font-size:12px;letter-spacing:.8px;padding:18px 10px;border:none;outline:none;cursor:pointer}
+#compSelect,#equiposSelect{background:#fff;color:#000;font-weight:800;font-size:12px;letter-spacing:.8px;padding:18px 10px;border:none;outline:none;cursor:pointer;font-family:'Inter',Arial,sans-serif;text-transform:uppercase}
 .nav-logo-left{display:flex;align-items:center;flex-shrink:0;padding:0!important;border-bottom:none!important}
 .nav-logo-left img{height:54px;width:auto;display:block}
 .mobile-lupa-btn{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border:none;background:transparent;cursor:pointer;margin-left:auto}
@@ -98,7 +98,7 @@ footer{background:#000;color:#666;text-align:center;padding:40px 20px;border-top
 <body>
 <nav id="mainNav">
 <div class="nav-content">
-<a class="nav-logo-left" href="index.html"><img src="IMG_5723.jpeg" alt="GOALZONE"></a>
+<a class="nav-logo-left" href="index.html"><img src="IMG_5723.png" onerror="this.onerror=null;this.src='IMG_3855.png'" alt="GOALZONE"></a>
 <a id="btn-todas" class="active" onclick="filtrar('todas')">ÚLTIMAS</a>
 <div class="nav-item-wrap">
   <select id="compSelect" onchange="if(this.value){location.href=this.value}">
@@ -109,6 +109,68 @@ footer{background:#000;color:#666;text-align:center;padding:40px 20px;border-top
     <option value="ligue1.html">Ligue 1</option>
     <option value="seriea.html">Serie A</option>
     <option value="bundesliga.html">Bundesliga</option>
+  </select>
+</div>
+<div class="nav-item-wrap">
+  <select id="equiposSelect" onchange="if(this.value){location.href=this.value}">
+    <option value="">EQUIPOS ▼</option>
+    <option value="">— LALIGA —</option>
+    <option value="equipo-real-madrid.html">Real Madrid</option>
+    <option value="equipo-barcelona.html">FC Barcelona</option>
+    <option value="equipo-atletico.html">Atlético de Madrid</option>
+    <option value="equipo-sevilla.html">Sevilla</option>
+    <option value="equipo-valencia.html">Valencia</option>
+    <option value="equipo-athletic.html">Athletic Club</option>
+    <option value="equipo-real-sociedad.html">Real Sociedad</option>
+    <option value="equipo-betis.html">Real Betis</option>
+    <option value="equipo-villarreal.html">Villarreal</option>
+    <option value="equipo-getafe.html">Getafe</option>
+    <option value="equipo-celta.html">Celta de Vigo</option>
+    <option value="equipo-espanyol.html">Espanyol</option>
+    <option value="equipo-mallorca.html">Mallorca</option>
+    <option value="equipo-osasuna.html">Osasuna</option>
+    <option value="equipo-girona.html">Girona</option>
+    <option value="equipo-rayo.html">Rayo Vallecano</option>
+    <option value="equipo-alaves.html">Alavés</option>
+    <option value="equipo-levante.html">Levante</option>
+    <option value="equipo-elche.html">Elche</option>
+    <option value="equipo-oviedo.html">Real Oviedo</option>
+    <option value="">— PREMIER LEAGUE —</option>
+    <option value="equipo-arsenal.html">Arsenal</option>
+    <option value="equipo-man-city.html">Manchester City</option>
+    <option value="equipo-liverpool.html">Liverpool</option>
+    <option value="equipo-chelsea.html">Chelsea</option>
+    <option value="equipo-man-united.html">Manchester United</option>
+    <option value="equipo-tottenham.html">Tottenham</option>
+    <option value="equipo-newcastle.html">Newcastle</option>
+    <option value="equipo-aston-villa.html">Aston Villa</option>
+    <option value="equipo-brighton.html">Brighton</option>
+    <option value="equipo-west-ham.html">West Ham</option>
+    <option value="">— SERIE A —</option>
+    <option value="equipo-inter.html">Inter</option>
+    <option value="equipo-milan.html">AC Milan</option>
+    <option value="equipo-juventus.html">Juventus</option>
+    <option value="equipo-napoli.html">Napoli</option>
+    <option value="equipo-roma.html">Roma</option>
+    <option value="equipo-atalanta.html">Atalanta</option>
+    <option value="">— BUNDESLIGA —</option>
+    <option value="equipo-bayern.html">Bayern Múnich</option>
+    <option value="equipo-dortmund.html">Borussia Dortmund</option>
+    <option value="equipo-leverkusen.html">Bayer Leverkusen</option>
+    <option value="equipo-leipzig.html">RB Leipzig</option>
+    <option value="">— LIGUE 1 —</option>
+    <option value="equipo-psg.html">PSG</option>
+    <option value="equipo-marsella.html">Olympique de Marsella</option>
+    <option value="equipo-monaco.html">Mónaco</option>
+    <option value="equipo-lyon.html">Lyon</option>
+    <option value="">— AMÉRICA —</option>
+    <option value="equipo-inter-miami.html">Inter Miami</option>
+    <option value="equipo-america.html">Club América</option>
+    <option value="equipo-chivas.html">Chivas</option>
+    <option value="equipo-boca.html">Boca Juniors</option>
+    <option value="equipo-river.html">River Plate</option>
+    <option value="equipo-flamengo.html">Flamengo</option>
+    <option value="equipo-palmeiras.html">Palmeiras</option>
   </select>
 </div>
 </div>
@@ -139,8 +201,6 @@ footer{background:#000;color:#666;text-align:center;padding:40px 20px;border-top
 <div id="sideMenu">
 <h2>MENÚ <span onclick="closeMenu()" style="cursor:pointer">✕</span></h2>
 <a onclick="filtrar('todas')">ÚLTIMAS <small>Todo</small></a>
-
-<!-- LIGAS SOLO LIGAS NACIONALES -->
 <div class="menu-parent" id="ligasParent" onclick="toggleMenu('ligas')">LIGAS EUROPEAS <span>+</span></div>
 <div class="menu-sub" id="ligasSub">
   <a href="laliga.html">LALIGA <small>EA Sports</small></a>
@@ -149,8 +209,6 @@ footer{background:#000;color:#666;text-align:center;padding:40px 20px;border-top
   <a href="seriea.html">SERIE A <small>Italia</small></a>
   <a href="bundesliga.html">BUNDESLIGA <small>Alemania</small></a>
 </div>
-
-<!-- LIGAS AMERICANAS - NUEVO -->
 <div class="menu-parent" id="ligasAmeParent" onclick="toggleMenu('ligasAme')">LIGAS AMERICANAS <span>+</span></div>
 <div class="menu-sub" id="ligasAmeSub">
   <a href="mls.html">MLS <small>Estados Unidos</small></a>
@@ -159,13 +217,10 @@ footer{background:#000;color:#666;text-align:center;padding:40px 20px;border-top
   <a href="libertadores.html">LIBERTADORES <small>Conmebol</small></a>
   <a href="sudamericana.html">SUDAMERICANA <small>Conmebol</small></a>
 </div>
-
-<!-- COMPETICIONES APARTE -->
 <div class="menu-parent" id="compParent" onclick="toggleMenu('comp')">COMPETICIONES <span>+</span></div>
 <div class="menu-sub" id="compSub">
   <a href="champions.html">CHAMPIONS LEAGUE <small>UEFA</small></a>
 </div>
-
 <a href="#redes" onclick="closeMenu()">REDES <small>Sociales</small></a>
 <a href="acerca.html">ACERCA DE NOSOTROS <small>Quiénes somos</small></a>
 <a href="contacto.html">CONTACTO <small>Goalzone.go@gmail.com</small></a>
