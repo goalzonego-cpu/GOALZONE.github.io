@@ -14,8 +14,8 @@ nav{background:#fff;position:sticky;top:0;z-index:10;border-bottom:1px solid #ee
 .nav-content a.active{color:#000;border-bottom:2px solid #E10600}
 .nav-item-wrap{display:flex;align-items:center}
 #compSelect{background:#fff;color:#000;font-weight:800;font-size:12px;letter-spacing:.8px;padding:18px 10px;border:none;outline:none;cursor:pointer}
-.nav-logo-center{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;z-index:1}
-.nav-logo-center img{height:38px;width:auto;display:block}
+.nav-logo-left{display:flex;align-items:center;flex-shrink:0;padding:0!important;border-bottom:none!important}
+.nav-logo-left img{height:34px;width:auto;display:block}
 .mobile-lupa-btn{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border:none;background:transparent;cursor:pointer;margin-left:auto}
 .mobile-lupa-btn svg{width:21px;height:21px;color:#000}
 .hamburger{padding:18px 12px 18px 8px;cursor:pointer;display:flex;flex-direction:column;gap:4px;flex-shrink:0}
@@ -89,13 +89,14 @@ footer{background:#000;color:#666;text-align:center;padding:40px 20px;border-top
 .carousel-about{height:380px}
 .search-modal{padding-top:16px}
 .nav-content{gap:14px;padding:0 10px}
-.nav-logo-center img{height:32px}
+.nav-logo-left img{height:30px}
 }
 </style>
 </head>
 <body>
 <nav id="mainNav">
 <div class="nav-content">
+<a class="nav-logo-left" href="index.html"><img src="IMG_3855.png" alt="GOALZONE"></a>
 <a id="btn-todas" class="active" onclick="filtrar('todas')">ÚLTIMAS</a>
 <div class="nav-item-wrap">
   <select id="compSelect" onchange="if(this.value){location.href=this.value}">
@@ -109,7 +110,6 @@ footer{background:#000;color:#666;text-align:center;padding:40px 20px;border-top
   </select>
 </div>
 </div>
-<div class="nav-logo-center"><img src="IMG_3855.png" alt="GOALZONE"></div>
 <button class="mobile-lupa-btn" id="mobileLupaBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6"/><path d="m21 21-4.3-4.3"/></svg></button>
 <div class="hamburger" onclick="openMenu()"><span></span><span></span><span></span></div>
 </nav>
