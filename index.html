@@ -82,6 +82,10 @@ footer{background:#000;color:#666;text-align:center;padding:40px 20px;border-top
 .popular-box h3{color:#000;font-size:22px;font-weight:900;letter-spacing:-.5px;margin-bottom:14px}
 .popular-box a{display:block;color:#000;text-decoration:none;font-size:15px;font-weight:700;padding:12px 4px;border-bottom:1px solid rgba(0,0,0,.06)}
 .popular-box a:last-child{border-bottom:none}
+/* IPAD: quitamos solo EQUIPOS, dejamos ULTIMAS y COMPETICIONES */
+@media(min-width:701px) and (max-width:1024px){
+#equiposWrap{display:none!important}
+}
 @media(max-width:700px){
 .hero-wrap,.live-ticker-wrap{padding:0 14px}
 .hero{height:190px}
@@ -110,7 +114,7 @@ footer{background:#000;color:#666;text-align:center;padding:40px 20px;border-top
     <option value="bundesliga.html">Bundesliga</option>
   </select>
 </div>
-<div class="nav-item-wrap">
+<div class="nav-item-wrap" id="equiposWrap">
   <select id="equiposSelect" onchange="if(this.value){location.href=this.value}">
     <option value="">EQUIPOS ▼</option>
     <option value="">— LALIGA —</option>
