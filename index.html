@@ -52,25 +52,34 @@ nav{background:#fff;position:sticky;top:0;z-index:10;border-bottom:1px solid #ee
 .apple-row img{width:26px;height:26px;object-fit:contain;flex-shrink:0}
 .apple-row .team{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .apple-score{background:#000;color:#fff;padding:6px 10px;border-radius:8px;font-size:13px;font-weight:900;min-width:52px;text-align:center}
-.apple-score.live{background:#E10600}
 .apple-badge{font-size:10px;font-weight:900;background:#D6FF00;padding:4px 8px;border-radius:100px;white-space:nowrap}
 .apple-badge.final{background:#eee}
-.apple-table{width:100%;border-collapse:collapse;font-size:13px}
-.apple-table th{font-size:10px;letter-spacing:.7px;color:#888;text-align:left;padding:6px 4px;border-bottom:1px solid #eee}
-.apple-table td{padding:9px 4px;border-bottom:1px solid #f0f0f0;font-weight:700}
-.apple-table td:last-child,.apple-table th:last-child{text-align:right}
-.apple-table tr.top td{border-left:3px solid #E10600}
-.apple-mini{font-size:11px;color:#888;font-weight:700;margin-top:auto;padding-top:12px}
-.apple-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.apple-tabs button{border:1px solid #ddd;background:#f5f5f5;color:#000;padding:7px 12px;border-radius:100px;font-size:11px;font-weight:800;cursor:pointer}
-.apple-tabs button.active{background:#000;color:#fff;border-color:#000}
-/* NUEVO: desplegable en los cuadrados blancos */
-.apple-select{width:100%;background:#000;color:#fff;font-weight:900;font-size:12px;letter-spacing:.5px;padding:12px 14px;border:none;border-radius:100px;outline:none;cursor:pointer;font-family:'Inter',Arial,sans-serif;text-transform:uppercase;margin-bottom:12px}
-.apple-select option{background:#fff;color:#000;font-weight:700;text-transform:none}
 .apple-cta{margin-top:auto;display:flex;gap:8px;padding-top:14px}
 .apple-cta a{flex:1;text-align:center;text-decoration:none;font-weight:900;font-size:12px;padding:11px;border-radius:100px}
 .apple-cta a.primary{background:#0071e3;color:#fff}
 .apple-cta a.ghost{border:1px solid #ddd;color:#000}
+/* ===== NOTICIAS ESTILO EL PAÍS ===== */
+.news-zone{max-width:1100px;margin:0 auto 20px;padding:0 24px}
+.news-paper{background:#f7f3ea;color:#111;border-radius:22px;padding:26px 26px 10px;overflow:hidden}
+.news-head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #111;padding-bottom:12px;margin-bottom:18px;gap:12px}
+.news-head h2{font-family:Georgia,serif;font-size:34px;font-weight:900;letter-spacing:-.5px;line-height:1}
+.news-head span{font-size:11px;font-weight:900;background:#0a3d8f;color:#fff;padding:9px 14px;border-radius:6px;white-space:nowrap}
+.news-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:22px}
+.news-main a,.news-side a,.news-list a{color:#111;text-decoration:none}
+.news-main h3{font-family:Georgia,serif;font-size:30px;line-height:1.15;font-weight:900;margin:10px 0 8px}
+.news-main h3:hover,.news-side h3:hover,.news-list h4:hover{text-decoration:underline}
+.news-main img{width:100%;height:280px;object-fit:cover;border-radius:8px;display:block}
+.news-main p{font-family:Georgia,serif;font-size:16px;line-height:1.5;color:#333}
+.news-meta{font-size:11px;font-weight:700;color:#666;text-transform:uppercase;letter-spacing:.5px;margin:10px 0 0}
+.news-meta b{color:#b58900;background:#f5e6a0;padding:2px 6px;border-radius:3px;margin-right:6px}
+.news-side h3{font-family:Georgia,serif;font-size:22px;line-height:1.2;font-weight:900;margin:10px 0 8px}
+.news-side img{width:100%;height:170px;object-fit:cover;border-radius:8px;display:block}
+.news-side p{font-family:Georgia,serif;font-size:14.5px;line-height:1.5;color:#444}
+.news-list{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px;border-top:1px solid #ddd;padding-top:18px}
+.news-item{border-top:2px solid #111;padding-top:10px}
+.news-item h4{font-family:Georgia,serif;font-size:17px;line-height:1.25;font-weight:900;margin:8px 0}
+.news-item p{font-size:13px;line-height:1.5;color:#555;font-family:Georgia,serif}
+.news-verified{font-size:11px;color:#666;margin-top:14px;padding:12px 0;border-top:1px solid #ddd}
 #overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;opacity:0;pointer-events:none;transition:.3s}
 #overlay.show{opacity:1;pointer-events:auto}
 #sideMenu{position:fixed;top:0;right:0;width:320px;height:100%;background:#fff;color:#000;z-index:30;transform:translateX(100%);transition:.3s;padding:24px;overflow-y:auto}
@@ -118,10 +127,15 @@ footer{background:#000;color:#666;text-align:center;padding:40px 20px;border-top
 .popular-box a:last-child{border-bottom:none}
 @media(max-width:1366px){#equiposWrap{display:none!important}}
 @media(max-width:700px){
-.hero-wrap,.live-ticker-wrap,.apple-zone{padding:0 14px}
+.hero-wrap,.live-ticker-wrap,.apple-zone,.news-zone{padding:0 14px}
 .hero{height:190px}
 .apple-grid{grid-template-columns:1fr}
 .apple-zone-head h2{font-size:24px}
+.news-grid{grid-template-columns:1fr}
+.news-list{grid-template-columns:1fr}
+.news-head h2{font-size:28px}
+.news-main h3{font-size:24px}
+.news-main img{height:200px}
 .about-grid{grid-template-columns:1fr}
 .carousel-about{height:380px}
 .search-modal{padding-top:16px}
@@ -286,42 +300,19 @@ footer{background:#000;color:#666;text-align:center;padding:40px 20px;border-top
       <div class="apple-mini" id="finalMini">Si no hay final en las últimas 6h, salen los próximos partidos.</div>
     </div>
     <div class="apple-card">
-      <h3>🏆 Clasificación en directo</h3><div class="sub" id="tablaSub">Temporada 26/27 • Se actualiza con cada gol</div>
-      <!-- BOTÓN DESPLEGABLE, YA NO SALEN TODAS -->
-      <select class="apple-select" id="tablaSelect" onchange="cambiarTabla(this.value)">
-        <option value="esp.1">LALIGA ▼</option>
-        <option value="uefa.champions">CHAMPIONS LEAGUE ▼</option>
-        <option value="eng.1">PREMIER LEAGUE ▼</option>
-        <option value="ita.1">SERIE A ▼</option>
-        <option value="ger.1">BUNDESLIGA ▼</option>
-        <option value="fra.1">LIGUE 1 ▼</option>
-      </select>
-      <div id="tablaBox"><div class="apple-row">Cargando clasificación 26/27...</div></div>
-      <div class="apple-mini">Top 5 • La competición de hoy sale primera</div>
-    </div>
-    <div class="apple-card">
       <h3>📅 Próximos partidos</h3><div class="sub" id="nextSub">No te pierdas ninguno</div>
       <div id="nextList"><div class="apple-row">Cargando próximos...</div></div>
       <div class="apple-cta"><a class="primary" href="laliga.html">Ver LaLiga →</a><a class="ghost" href="champions.html">Champions</a></div>
     </div>
-    <div class="apple-card">
-      <h3 id="statsTitle">🔥 Goleadores 26/27</h3><div class="sub" id="goleadoresSub">Elige competición y Goles / Asistencias</div>
-      <!-- BOTÓN DESPLEGABLE GOLEADORES -->
-      <select class="apple-select" id="statsSelect" onchange="cambiarStats(this.value)">
-        <option value="esp.1">LALIGA ▼</option>
-        <option value="uefa.champions">CHAMPIONS LEAGUE ▼</option>
-        <option value="eng.1">PREMIER LEAGUE ▼</option>
-        <option value="ita.1">SERIE A ▼</option>
-        <option value="ger.1">BUNDESLIGA ▼</option>
-        <option value="fra.1">LIGUE 1 ▼</option>
-      </select>
-      <div class="apple-tabs" id="statsTabs">
-        <button class="active" id="btnGoles" onclick="cambiarTipoStats('goles')">⚽ GOLES</button>
-        <button id="btnAsist" onclick="cambiarTipoStats('asistencias')">🎯 ASISTENCIAS</button>
-      </div>
-      <div id="goleadoresList"><div class="apple-row">Cargando goleadores 26/27...</div></div>
-      <div class="apple-cta"><a class="primary" href="https://www.tiktok.com/@goalzone_go" target="_blank">Ver en TikTok →</a><a class="ghost" href="#redes">Seguir</a></div>
-    </div>
+  </div>
+</div>
+
+<!-- ===== NOTICIAS ESTILO EL PAÍS - SOLO FUENTES REALES ===== -->
+<div class="news-zone" id="newsZone">
+  <div class="news-paper">
+    <div class="news-head"><h2>Actualidad</h2><span>NEWSLETTER DIARIA</span></div>
+    <div id="newsContent"><p style="color:#666;font-family:Georgia,serif">Cargando noticias verificadas de fuentes reales...</p></div>
+    <div class="news-verified" id="newsVerified">Solo se publican titulares con fuente, enlace y fecha real. Si no hay noticia verificada, no se publica nada.</div>
   </div>
 </div>
 
@@ -372,9 +363,6 @@ searchModal.addEventListener('click',(e)=>{if(e.target===searchModal) searchModa
 let idx2=0;let aboutImgs=document.querySelectorAll('#carouselAbout img');let aboutDots=document.querySelectorAll('#dotsAbout span');
 setInterval(()=>{aboutImgs[idx2].classList.remove('active');aboutDots[idx2].classList.remove('active');idx2=(idx2+1)%aboutImgs.length;aboutImgs[idx2].classList.add('active');aboutDots[idx2].classList.add('active')},3000);
 const LIGAS = {"esp.1":"LaLiga","eng.1":"Premier","ger.1":"Bundes","ita.1":"Serie A","fra.1":"Ligue 1","uefa.champions":"Champions"};
-let tablaActual='esp.1';
-let statsActual='esp.1';
-let statsTipo='goles';
 let ligaDelDia='esp.1';
 function prioridadLiga(ligaNombre){ if(ligaNombre===LIGAS[ligaDelDia]) return 0; if(ligaNombre==='Champions') return 1; return 2; }
 function ordenarPorDia(arr){ return [...arr].sort((a,b)=>prioridadLiga(a.liga)-prioridadLiga(b.liga)); }
@@ -399,17 +387,8 @@ async function cargarLive(){
   const proximoHoy=todos.find(x=>x.state==='pre');
   const ligaHoy=enDirecto||finalReciente||proximoHoy;
   if(ligaHoy){
-    let nuevoCodigo=ligaHoy.ligaCode;
-    if(nuevoCodigo!==ligaDelDia){
-      ligaDelDia=nuevoCodigo;
-      tablaActual=nuevoCodigo; statsActual=nuevoCodigo;
-      document.getElementById('tablaSelect').value=nuevoCodigo;
-      document.getElementById('statsSelect').value=nuevoCodigo;
-      document.getElementById('tablaSub').innerText=`Temporada 26/27 • Hoy: ${LIGAS[nuevoCodigo]}`;
-      document.getElementById('appleHeadSub').innerText=`Hoy manda ${LIGAS[nuevoCodigo]} • Lo demás abajo`;
-      cargarTabla(nuevoCodigo);
-      cargarStats(nuevoCodigo,statsTipo);
-    }
+    ligaDelDia=ligaHoy.ligaCode;
+    document.getElementById('appleHeadSub').innerText=`Hoy manda ${LIGAS[ligaDelDia]} • Lo demás abajo`;
   }
   const live=todos.filter(x=>x.isLive);
   const proximos=todos.filter(x=>x.state=='pre').slice(0,12);
@@ -447,102 +426,82 @@ function cargarApple(todos){
   const liveCount=todos.filter(x=>x.isLive).length;
   document.getElementById('appleLiveBadge').innerText=liveCount>0?`● EN VIVO (${liveCount})`:'● HOY';
 }
-// CLASIFICACIÓN ARREGLADA 26/27
-async function cargarTabla(code){
-  document.getElementById('tablaBox').innerHTML='<div class="apple-row">Cargando clasificación 26/27...</div>';
-  let entries=null;
-  // Intento 1: temporada 26/27 = 2026
-  for(let url of [`https://site.api.espn.com/apis/site/v2/sports/soccer/${code}/standings?season=2026`,`https://site.api.espn.com/apis/site/v2/sports/soccer/${code}/standings`]){
+// ===== NOTICIAS: SOLO FUENTES REALES, SI NO HAY NO SE PUBLICA =====
+function limpiarTexto(t){
+  if(!t) return '';
+  let d=document.createElement('div'); d.innerHTML=t; return d.textContent.trim().replace(/\s+/g,' ').slice(0,220);
+}
+function tiempoHace(fecha){
+  try{
+    let diff=(Date.now()-new Date(fecha))/1000/60;
+    if(diff<60) return `Hace ${Math.max(1,Math.round(diff))} min`;
+    if(diff<1440) return `Hace ${Math.round(diff/60)} h`;
+    return new Date(fecha).toLocaleDateString('es-ES',{day:'numeric',month:'long'});
+  }catch(e){ return ''; }
+}
+async function cargarNoticias(){
+  let noticias=[];
+  // Fuentes reales ESPN por competición
+  for(let code of Object.keys(LIGAS)){
     try{
-      const r=await fetch(url);
+      const r=await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${code}/news`);
       const d=await r.json();
-      if(d.children && d.children[0] && d.children[0].standings && d.children[0].standings.entries) { entries=d.children[0].standings.entries; break; }
-      if(d.children && d.children[0] && d.children[0].standings && Array.isArray(d.children[0].standings)) { entries=d.children[0].standings[0].entries; break; }
-      if(d.standings && d.standings.entries) { entries=d.standings.entries; break; }
-      // Champions a veces viene en children[1] o en standings directo
-      if(d.children){
-        for(let ch of d.children){ if(ch.standings && ch.standings.entries && ch.standings.entries.length){ entries=ch.standings.entries; break; } }
-        if(entries) break;
-      }
+      let arts=d.articles||[];
+      arts.forEach(a=>{
+        // VERIFICACIÓN: si no tiene titular real + enlace real + fecha, NO se publica
+        let titulo=(a.headline||'').trim();
+        let enlace=(a.links && a.links.web && a.links.web.href) || a.links?.web?.href || '';
+        let fecha=a.published||a.lastModified||'';
+        if(!titulo || titulo.length<15) return;
+        if(!enlace || !enlace.startsWith('http')) return;
+        if(!fecha) return;
+        let img='';
+        if(a.images && a.images[0]) img=a.images[0].url||'';
+        let desc=limpiarTexto(a.description||'');
+        // No duplicados
+        if(noticias.some(n=>n.titulo===titulo)) return;
+        noticias.push({titulo, enlace, fecha, img, desc, fuente:'ESPN • '+LIGAS[code], autor:(a.byline||'ESPN').replace('By ','')});
+      });
     }catch(e){}
   }
-  if(!entries || !entries.length){ document.getElementById('tablaBox').innerHTML='<div class="apple-row">Clasificación no disponible ahora. Recarga en 1 min.</div>'; return; }
-  const getStat=(e,names)=>{
-    let stats=e.stats||[];
-    if(!Array.isArray(stats)) stats=Object.values(stats);
-    for(let n of names){ let s=stats.find(x=>x.name===n||x.displayName===n||x.shortDisplayName===n); if(s) return s.displayValue!==undefined? s.displayValue : s.value; }
-    return '-';
-  };
-  let rows=entries.slice(0,5).map((e,i)=>{
-    let team=e.team||{};
-    let pts=getStat(e,['points','Points','PTS','pts']);
-    let pj=getStat(e,['gamesPlayed','Games Played','GP','PJ']);
-    return `<tr class="${i<4?'top':''}"><td>${i+1}</td><td>${team.shortDisplayName||team.displayName||team.name||''}</td><td>${pj}</td><td style="text-align:right"><b>${pts}</b> pts</td></tr>`;
-  }).join('');
-  document.getElementById('tablaBox').innerHTML=`<table class="apple-table"><tr><th>#</th><th>EQUIPO</th><th>PJ</th><th>PTS</th></tr>${rows}</table>`;
-}
-function cambiarTabla(code){
-  tablaActual=code;
-  document.getElementById('tablaSelect').value=code;
-  document.getElementById('tablaSub').innerText=`Temporada 26/27 • ${LIGAS[code]} • En directo`;
-  cargarTabla(code);
-}
-// GOLEADORES + ASISTENCIAS 26/27
-function cambiarStats(code){
-  statsActual=code;
-  document.getElementById('statsSelect').value=code;
-  cargarStats(code,statsTipo);
-}
-function cambiarTipoStats(tipo){
-  statsTipo=tipo;
-  document.getElementById('btnGoles').classList.toggle('active',tipo==='goles');
-  document.getElementById('btnAsist').classList.toggle('active',tipo==='asistencias');
-  document.getElementById('statsTitle').innerText=tipo==='goles'?'🔥 Goleadores 26/27':'🎯 Asistencias 26/27';
-  cargarStats(statsActual,tipo);
-}
-async function cargarStats(code,tipo){
-  let ligaCode=code||statsActual||'esp.1';
-  let tipoBuscado=tipo||statsTipo||'goles';
-  document.getElementById('goleadoresList').innerHTML='<div class="apple-row">Cargando 26/27...</div>';
-  document.getElementById('goleadoresSub').innerText=`Temporada 26/27 • ${LIGAS[ligaCode]}`;
-  let lista=null;
-  for(let url of [`https://site.api.espn.com/apis/site/v2/sports/soccer/${ligaCode}/leaders?season=2026`,`https://site.api.espn.com/apis/site/v2/sports/soccer/${ligaCode}/leaders`]){
-    try{
-      const r=await fetch(url);
-      const d=await r.json();
-      let cats=[];
-      if(Array.isArray(d.leaders)) cats=d.leaders;
-      else if(d.leaders && Array.isArray(d.leaders.categories)) cats=d.leaders.categories;
-      else if(Array.isArray(d.categories)) cats=d.categories;
-      else if(d.leaders && typeof d.leaders==='object') cats=Object.values(d.leaders);
-      for(let c of cats){
-        let nombre=((c.name||'')+' '+(c.displayName||'')+' '+(c.shortDisplayName||'')).toLowerCase();
-        let esGoles=nombre.includes('goal')||nombre.includes('gol')||nombre.includes('scor');
-        let esAsist=nombre.includes('assist')||nombre.includes('asist');
-        if(tipoBuscado==='goles' && esGoles){ lista=c.leaders||c.athletes||c.items||[]; break; }
-        if(tipoBuscado==='asistencias' && esAsist){ lista=c.leaders||c.athletes||c.items||[]; break; }
-      }
-      if(lista && lista.length) break;
-    }catch(e){}
-  }
-  if(!lista || !lista.length){
-    document.getElementById('goleadoresList').innerHTML='<div class="apple-row">Datos 26/27 en directo en TikTok @goalzone_go</div><div class="apple-row">Se actualiza al terminar cada jornada</div>';
+  // Ordenar: más reciente primero, y la liga del día primero
+  noticias.sort((a,b)=>{
+    let pa=a.fuente.includes(LIGAS[ligaDelDia])?0:1;
+    let pb=b.fuente.includes(LIGAS[ligaDelDia])?0:1;
+    if(pa!==pb) return pa-pb;
+    return new Date(b.fecha)-new Date(a.fecha);
+  });
+  noticias=noticias.slice(0,6);
+  const box=document.getElementById('newsContent');
+  if(!noticias.length){
+    // SI NO HAY NOTICIA VERIFICADA, NO SE PUBLICA NADA FALSO
+    box.innerHTML='<p style="color:#666;font-family:Georgia,serif">Sin noticias verificadas en este momento. Vuelve en unos minutos, solo publicamos titulares con fuente real.</p>';
+    document.getElementById('newsVerified').innerText='0 titulares publicados • Solo fuentes reales verificadas.';
     return;
   }
-  document.getElementById('goleadoresList').innerHTML=lista.slice(0,5).map((l,i)=>{
-    let a=l.athlete||l;
-    let nombre=a.displayName||a.fullName||a.name||'Jugador';
-    let equipo=(a.team && (a.team.shortDisplayName||a.team.displayName)) || l.teamName || '';
-    let valor=l.value!==undefined? l.value : (l.displayValue||'');
-    let icono=tipoBuscado==='goles'?'⚽':'🎯';
-    return `<div class="apple-row"><span class="apple-badge">${i+1}</span><span class="team">${nombre} <span style="color:#888;font-weight:600;font-size:11px">${equipo}</span></span><span class="apple-score">${valor} ${icono}</span></div>`;
-  }).join('');
+  let main=noticias[0];
+  let side=noticias[1];
+  let resto=noticias.slice(2);
+  let html='<div class="news-grid">';
+  html+=`<div class="news-main"><a href="${main.enlace}" target="_blank" rel="noopener">${main.img?`<img src="${main.img}" alt="">`:''}<div class="news-meta"><b>E</b> ${main.fuente} • ${tiempoHace(main.fecha)}</div><h3>${main.titulo}</h3>${main.desc?`<p>${main.desc}</p>`:''}<div class="news-meta">${main.autor} | Leer en la fuente →</div></a></div>`;
+  if(side){
+    html+=`<div class="news-side"><a href="${side.enlace}" target="_blank" rel="noopener">${side.img?`<img src="${side.img}" alt="">`:''}<div class="news-meta"><b>E</b> ${side.fuente} • ${tiempoHace(side.fecha)}</div><h3>${side.titulo}</h3>${side.desc?`<p>${side.desc}</p>`:''}<div class="news-meta">${side.autor} | Leer en la fuente →</div></a></div>`;
+  }
+  html+='</div>';
+  if(resto.length){
+    html+='<div class="news-list">';
+    resto.forEach(n=>{
+      html+=`<div class="news-item"><a href="${n.enlace}" target="_blank" rel="noopener"><div class="news-meta"><b>E</b> ${n.fuente} • ${tiempoHace(n.fecha)}</div><h4>${n.titulo}</h4>${n.desc?`<p>${n.desc}</p>`:''}<div class="news-meta">${n.autor} | Leer →</div></a></div>`;
+    });
+    html+='</div>';
+  }
+  box.innerHTML=html;
+  document.getElementById('newsVerified').innerText=`${noticias.length} titulares verificados • Fuente: ESPN • Cada titular abre su fuente original. Nada inventado.`;
 }
 cargarLive();
-cargarTabla('esp.1');
-cargarStats('esp.1','goles');
+cargarNoticias();
 setInterval(cargarLive,60000);
-setInterval(()=>{cargarTabla(tablaActual);cargarStats(statsActual,statsTipo);},600000);
+setInterval(cargarNoticias,600000);
 </script>
 </body>
 </html>
