@@ -64,6 +64,9 @@ nav{background:#fff;position:sticky;top:0;z-index:10;border-bottom:1px solid #ee
 .apple-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 .apple-tabs button{border:1px solid #ddd;background:#f5f5f5;color:#000;padding:7px 12px;border-radius:100px;font-size:11px;font-weight:800;cursor:pointer}
 .apple-tabs button.active{background:#000;color:#fff;border-color:#000}
+/* NUEVO: desplegable en los cuadrados blancos */
+.apple-select{width:100%;background:#000;color:#fff;font-weight:900;font-size:12px;letter-spacing:.5px;padding:12px 14px;border:none;border-radius:100px;outline:none;cursor:pointer;font-family:'Inter',Arial,sans-serif;text-transform:uppercase;margin-bottom:12px}
+.apple-select option{background:#fff;color:#000;font-weight:700;text-transform:none}
 .apple-cta{margin-top:auto;display:flex;gap:8px;padding-top:14px}
 .apple-cta a{flex:1;text-align:center;text-decoration:none;font-weight:900;font-size:12px;padding:11px;border-radius:100px}
 .apple-cta a.primary{background:#0071e3;color:#fff}
@@ -271,7 +274,6 @@ footer{background:#000;color:#666;text-align:center;padding:40px 20px;border-top
   </div>
 </div>
 
-<!-- APPLE GRID EN NEGRO -->
 <div class="apple-zone">
   <div class="apple-zone-head">
     <div><h2>HOY EN <span>GOALZONE</span></h2><p id="appleHeadSub">Todo el fútbol. En directo. Sin buscar.</p></div>
@@ -284,16 +286,17 @@ footer{background:#000;color:#666;text-align:center;padding:40px 20px;border-top
       <div class="apple-mini" id="finalMini">Si no hay final en las últimas 6h, salen los próximos partidos.</div>
     </div>
     <div class="apple-card">
-      <h3>🏆 Clasificación en directo</h3><div class="sub" id="tablaSub">Se actualiza con cada gol</div>
-      <div class="apple-tabs" id="tablaTabs">
-        <button data-liga="uefa.champions" onclick="cambiarTabla('uefa.champions',this)">Champions</button>
-        <button data-liga="esp.1" class="active" onclick="cambiarTabla('esp.1',this)">LaLiga</button>
-        <button data-liga="eng.1" onclick="cambiarTabla('eng.1',this)">Premier</button>
-        <button data-liga="ita.1" onclick="cambiarTabla('ita.1',this)">Serie A</button>
-        <button data-liga="ger.1" onclick="cambiarTabla('ger.1',this)">Bundes</button>
-        <button data-liga="fra.1" onclick="cambiarTabla('fra.1',this)">Ligue 1</button>
-      </div>
-      <div id="tablaBox"><div class="apple-row">Cargando clasificación...</div></div>
+      <h3>🏆 Clasificación en directo</h3><div class="sub" id="tablaSub">Temporada 26/27 • Se actualiza con cada gol</div>
+      <!-- BOTÓN DESPLEGABLE, YA NO SALEN TODAS -->
+      <select class="apple-select" id="tablaSelect" onchange="cambiarTabla(this.value)">
+        <option value="esp.1">LALIGA ▼</option>
+        <option value="uefa.champions">CHAMPIONS LEAGUE ▼</option>
+        <option value="eng.1">PREMIER LEAGUE ▼</option>
+        <option value="ita.1">SERIE A ▼</option>
+        <option value="ger.1">BUNDESLIGA ▼</option>
+        <option value="fra.1">LIGUE 1 ▼</option>
+      </select>
+      <div id="tablaBox"><div class="apple-row">Cargando clasificación 26/27...</div></div>
       <div class="apple-mini">Top 5 • La competición de hoy sale primera</div>
     </div>
     <div class="apple-card">
@@ -302,8 +305,21 @@ footer{background:#000;color:#666;text-align:center;padding:40px 20px;border-top
       <div class="apple-cta"><a class="primary" href="laliga.html">Ver LaLiga →</a><a class="ghost" href="champions.html">Champions</a></div>
     </div>
     <div class="apple-card">
-      <h3>🔥 Goleadores</h3><div class="sub" id="goleadoresSub">Los que están on fire</div>
-      <div id="goleadoresList"><div class="apple-row">Cargando goleadores...</div></div>
+      <h3 id="statsTitle">🔥 Goleadores 26/27</h3><div class="sub" id="goleadoresSub">Elige competición y Goles / Asistencias</div>
+      <!-- BOTÓN DESPLEGABLE GOLEADORES -->
+      <select class="apple-select" id="statsSelect" onchange="cambiarStats(this.value)">
+        <option value="esp.1">LALIGA ▼</option>
+        <option value="uefa.champions">CHAMPIONS LEAGUE ▼</option>
+        <option value="eng.1">PREMIER LEAGUE ▼</option>
+        <option value="ita.1">SERIE A ▼</option>
+        <option value="ger.1">BUNDESLIGA ▼</option>
+        <option value="fra.1">LIGUE 1 ▼</option>
+      </select>
+      <div class="apple-tabs" id="statsTabs">
+        <button class="active" id="btnGoles" onclick="cambiarTipoStats('goles')">⚽ GOLES</button>
+        <button id="btnAsist" onclick="cambiarTipoStats('asistencias')">🎯 ASISTENCIAS</button>
+      </div>
+      <div id="goleadoresList"><div class="apple-row">Cargando goleadores 26/27...</div></div>
       <div class="apple-cta"><a class="primary" href="https://www.tiktok.com/@goalzone_go" target="_blank">Ver en TikTok →</a><a class="ghost" href="#redes">Seguir</a></div>
     </div>
   </div>
@@ -356,23 +372,17 @@ searchModal.addEventListener('click',(e)=>{if(e.target===searchModal) searchModa
 let idx2=0;let aboutImgs=document.querySelectorAll('#carouselAbout img');let aboutDots=document.querySelectorAll('#dotsAbout span');
 setInterval(()=>{aboutImgs[idx2].classList.remove('active');aboutDots[idx2].classList.remove('active');idx2=(idx2+1)%aboutImgs.length;aboutImgs[idx2].classList.add('active');aboutDots[idx2].classList.add('active')},3000);
 const LIGAS = {"esp.1":"LaLiga","eng.1":"Premier","ger.1":"Bundes","ita.1":"Serie A","fra.1":"Ligue 1","uefa.champions":"Champions"};
-const LIGAS_CODE = {"LaLiga":"esp.1","Premier":"eng.1","Bundes":"ger.1","Serie A":"ita.1","Ligue 1":"fra.1","Champions":"uefa.champions"};
 let tablaActual='esp.1';
+let statsActual='esp.1';
+let statsTipo='goles';
 let ligaDelDia='esp.1';
-// PRIORIDAD: la competición que se juega HOY siempre arriba
-function prioridadLiga(ligaNombre){
-  if(ligaNombre===LIGAS[ligaDelDia]) return 0;
-  if(ligaNombre==='Champions') return 1;
-  return 2;
-}
-function ordenarPorDia(arr){
-  return [...arr].sort((a,b)=>prioridadLiga(a.liga)-prioridadLiga(b.liga));
-}
+function prioridadLiga(ligaNombre){ if(ligaNombre===LIGAS[ligaDelDia]) return 0; if(ligaNombre==='Champions') return 1; return 2; }
+function ordenarPorDia(arr){ return [...arr].sort((a,b)=>prioridadLiga(a.liga)-prioridadLiga(b.liga)); }
 async function cargarLive(){
   let todos=[];
   for(let code in LIGAS){
     try{
-      const r=await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${code}/scoreboard`);
+      const r=await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${code}/scoreboard?season=2026`);
       const d=await r.json();
       if(!d.events) continue;
       d.events.forEach(ev=>{
@@ -383,7 +393,6 @@ async function cargarLive(){
       });
     }catch(e){}
   }
-  // DETECTAR LIGA DEL DÍA: 1º en directo, 2º final reciente, 3º próximo hoy
   const enDirecto=todos.find(x=>x.isLive);
   const ahora=new Date();
   const finalReciente=todos.find(x=>x.state==='post' && (ahora-new Date(x.date))/1000/60/60<=6);
@@ -393,20 +402,18 @@ async function cargarLive(){
     let nuevoCodigo=ligaHoy.ligaCode;
     if(nuevoCodigo!==ligaDelDia){
       ligaDelDia=nuevoCodigo;
-      tablaActual=nuevoCodigo;
-      // Marcar pestaña de la liga del día
-      document.querySelectorAll('#tablaTabs button').forEach(b=>b.classList.toggle('active',b.dataset.liga===nuevoCodigo));
-      document.getElementById('tablaSub').innerText=`Hoy: ${LIGAS[nuevoCodigo]} • En directo`;
+      tablaActual=nuevoCodigo; statsActual=nuevoCodigo;
+      document.getElementById('tablaSelect').value=nuevoCodigo;
+      document.getElementById('statsSelect').value=nuevoCodigo;
+      document.getElementById('tablaSub').innerText=`Temporada 26/27 • Hoy: ${LIGAS[nuevoCodigo]}`;
       document.getElementById('appleHeadSub').innerText=`Hoy manda ${LIGAS[nuevoCodigo]} • Lo demás abajo`;
       cargarTabla(nuevoCodigo);
-      cargarGoleadores(nuevoCodigo);
+      cargarStats(nuevoCodigo,statsTipo);
     }
   }
   const live=todos.filter(x=>x.isLive);
   const proximos=todos.filter(x=>x.state=='pre').slice(0,12);
   document.getElementById('live-count').innerText=live.length>0?`● EN DIRECTO (${live.length})`:`● HOY 26/27`;
-  // Ticker también ordenado: liga del día primero
-  let tickerTodos=ordenarPorDia(todos.filter(x=>x.isLive||x.state=='pre'));
   let html="";
   if(live.length>0){
     html+=ordenarPorDia(live).map(p=>`<span class="live-item"><span class="dot"></span><img src="${p.homeLogo}">${p.home} <b>${p.score}</b> <img src="${p.awayLogo}">${p.away} <span style="color:#E10600;font-weight:900;font-size:11px">${p.clock}</span></span>`).join('<span class="sep">|</span>');
@@ -440,58 +447,102 @@ function cargarApple(todos){
   const liveCount=todos.filter(x=>x.isLive).length;
   document.getElementById('appleLiveBadge').innerText=liveCount>0?`● EN VIVO (${liveCount})`:'● HOY';
 }
+// CLASIFICACIÓN ARREGLADA 26/27
 async function cargarTabla(code){
-  try{
-    const r=await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${code}/standings`);
-    const d=await r.json();
-    let entries=[];
-    if(d.children && d.children[0] && d.children[0].standings) entries=d.children[0].standings.entries||[];
-    else if(d.standings) entries=d.standings;
-    const getStat=(e,name)=>{let s=(e.stats||[]).find(x=>x.name===name||x.displayName===name); return s? s.displayValue||s.value : '-';};
-    let rows=entries.slice(0,5).map((e,i)=>{
-      let team=e.team||{};
-      return `<tr class="${i<4?'top':''}"><td>${i+1}</td><td>${team.shortDisplayName||team.displayName||''}</td><td>${getStat(e,'gamesPlayed')}</td><td style="text-align:right"><b>${getStat(e,'points')}</b> pts</td></tr>`;
-    }).join('');
-    document.getElementById('tablaBox').innerHTML=`<table class="apple-table"><tr><th>#</th><th>EQUIPO</th><th>PJ</th><th>PTS</th></tr>${rows}</table>`;
-  }catch(e){ document.getElementById('tablaBox').innerHTML='<div class="apple-row">No se pudo cargar la clasificación</div>'; }
-}
-function cambiarTabla(code,btn){
-  tablaActual=code;
-  document.querySelectorAll('#tablaTabs button').forEach(b=>b.classList.remove('active'));
-  if(btn) btn.classList.add('active');
-  document.getElementById('tablaSub').innerText=`${LIGAS[code]} • En directo`;
-  cargarTabla(code);
-  cargarGoleadores(code);
-}
-async function cargarGoleadores(code){
-  let ligaCode=code||tablaActual||'esp.1';
-  try{
-    const r=await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${ligaCode}/leaders`);
-    const d=await r.json();
-    let lista=[];
-    let cats=d.leaders||d.categories||[];
-    for(let c of cats){
-      if((c.name||'').toLowerCase().includes('goal')||(c.displayName||'').toLowerCase().includes('gol')){
-        lista=c.leaders||c.athletes||[];
-        break;
+  document.getElementById('tablaBox').innerHTML='<div class="apple-row">Cargando clasificación 26/27...</div>';
+  let entries=null;
+  // Intento 1: temporada 26/27 = 2026
+  for(let url of [`https://site.api.espn.com/apis/site/v2/sports/soccer/${code}/standings?season=2026`,`https://site.api.espn.com/apis/site/v2/sports/soccer/${code}/standings`]){
+    try{
+      const r=await fetch(url);
+      const d=await r.json();
+      if(d.children && d.children[0] && d.children[0].standings && d.children[0].standings.entries) { entries=d.children[0].standings.entries; break; }
+      if(d.children && d.children[0] && d.children[0].standings && Array.isArray(d.children[0].standings)) { entries=d.children[0].standings[0].entries; break; }
+      if(d.standings && d.standings.entries) { entries=d.standings.entries; break; }
+      // Champions a veces viene en children[1] o en standings directo
+      if(d.children){
+        for(let ch of d.children){ if(ch.standings && ch.standings.entries && ch.standings.entries.length){ entries=ch.standings.entries; break; } }
+        if(entries) break;
       }
-    }
-    if(!lista.length && cats.length) lista=cats[0].leaders||[];
-    if(!lista.length) throw new Error('no leaders');
-    document.getElementById('goleadoresSub').innerText=`${LIGAS[ligaCode]} • Los que están on fire`;
-    document.getElementById('goleadoresList').innerHTML=lista.slice(0,5).map((l,i)=>{
-      let a=l.athlete||l;
-      return `<div class="apple-row"><span class="apple-badge">${i+1}</span><span class="team">${a.displayName||a.fullName||'Jugador'}</span><span class="apple-score">${l.value||l.displayValue||''} ⚽</span></div>`;
-    }).join('');
-  }catch(e){
-    document.getElementById('goleadoresList').innerHTML='<div class="apple-row">Goleadores en directo en TikTok @goalzone_go</div><div class="apple-row">Mbappé • Lewandowski • Haaland</div><div class="apple-row">Se actualiza cada jornada</div>';
+    }catch(e){}
   }
+  if(!entries || !entries.length){ document.getElementById('tablaBox').innerHTML='<div class="apple-row">Clasificación no disponible ahora. Recarga en 1 min.</div>'; return; }
+  const getStat=(e,names)=>{
+    let stats=e.stats||[];
+    if(!Array.isArray(stats)) stats=Object.values(stats);
+    for(let n of names){ let s=stats.find(x=>x.name===n||x.displayName===n||x.shortDisplayName===n); if(s) return s.displayValue!==undefined? s.displayValue : s.value; }
+    return '-';
+  };
+  let rows=entries.slice(0,5).map((e,i)=>{
+    let team=e.team||{};
+    let pts=getStat(e,['points','Points','PTS','pts']);
+    let pj=getStat(e,['gamesPlayed','Games Played','GP','PJ']);
+    return `<tr class="${i<4?'top':''}"><td>${i+1}</td><td>${team.shortDisplayName||team.displayName||team.name||''}</td><td>${pj}</td><td style="text-align:right"><b>${pts}</b> pts</td></tr>`;
+  }).join('');
+  document.getElementById('tablaBox').innerHTML=`<table class="apple-table"><tr><th>#</th><th>EQUIPO</th><th>PJ</th><th>PTS</th></tr>${rows}</table>`;
+}
+function cambiarTabla(code){
+  tablaActual=code;
+  document.getElementById('tablaSelect').value=code;
+  document.getElementById('tablaSub').innerText=`Temporada 26/27 • ${LIGAS[code]} • En directo`;
+  cargarTabla(code);
+}
+// GOLEADORES + ASISTENCIAS 26/27
+function cambiarStats(code){
+  statsActual=code;
+  document.getElementById('statsSelect').value=code;
+  cargarStats(code,statsTipo);
+}
+function cambiarTipoStats(tipo){
+  statsTipo=tipo;
+  document.getElementById('btnGoles').classList.toggle('active',tipo==='goles');
+  document.getElementById('btnAsist').classList.toggle('active',tipo==='asistencias');
+  document.getElementById('statsTitle').innerText=tipo==='goles'?'🔥 Goleadores 26/27':'🎯 Asistencias 26/27';
+  cargarStats(statsActual,tipo);
+}
+async function cargarStats(code,tipo){
+  let ligaCode=code||statsActual||'esp.1';
+  let tipoBuscado=tipo||statsTipo||'goles';
+  document.getElementById('goleadoresList').innerHTML='<div class="apple-row">Cargando 26/27...</div>';
+  document.getElementById('goleadoresSub').innerText=`Temporada 26/27 • ${LIGAS[ligaCode]}`;
+  let lista=null;
+  for(let url of [`https://site.api.espn.com/apis/site/v2/sports/soccer/${ligaCode}/leaders?season=2026`,`https://site.api.espn.com/apis/site/v2/sports/soccer/${ligaCode}/leaders`]){
+    try{
+      const r=await fetch(url);
+      const d=await r.json();
+      let cats=[];
+      if(Array.isArray(d.leaders)) cats=d.leaders;
+      else if(d.leaders && Array.isArray(d.leaders.categories)) cats=d.leaders.categories;
+      else if(Array.isArray(d.categories)) cats=d.categories;
+      else if(d.leaders && typeof d.leaders==='object') cats=Object.values(d.leaders);
+      for(let c of cats){
+        let nombre=((c.name||'')+' '+(c.displayName||'')+' '+(c.shortDisplayName||'')).toLowerCase();
+        let esGoles=nombre.includes('goal')||nombre.includes('gol')||nombre.includes('scor');
+        let esAsist=nombre.includes('assist')||nombre.includes('asist');
+        if(tipoBuscado==='goles' && esGoles){ lista=c.leaders||c.athletes||c.items||[]; break; }
+        if(tipoBuscado==='asistencias' && esAsist){ lista=c.leaders||c.athletes||c.items||[]; break; }
+      }
+      if(lista && lista.length) break;
+    }catch(e){}
+  }
+  if(!lista || !lista.length){
+    document.getElementById('goleadoresList').innerHTML='<div class="apple-row">Datos 26/27 en directo en TikTok @goalzone_go</div><div class="apple-row">Se actualiza al terminar cada jornada</div>';
+    return;
+  }
+  document.getElementById('goleadoresList').innerHTML=lista.slice(0,5).map((l,i)=>{
+    let a=l.athlete||l;
+    let nombre=a.displayName||a.fullName||a.name||'Jugador';
+    let equipo=(a.team && (a.team.shortDisplayName||a.team.displayName)) || l.teamName || '';
+    let valor=l.value!==undefined? l.value : (l.displayValue||'');
+    let icono=tipoBuscado==='goles'?'⚽':'🎯';
+    return `<div class="apple-row"><span class="apple-badge">${i+1}</span><span class="team">${nombre} <span style="color:#888;font-weight:600;font-size:11px">${equipo}</span></span><span class="apple-score">${valor} ${icono}</span></div>`;
+  }).join('');
 }
 cargarLive();
 cargarTabla('esp.1');
-cargarGoleadores('esp.1');
+cargarStats('esp.1','goles');
 setInterval(cargarLive,60000);
-setInterval(()=>{cargarTabla(tablaActual);cargarGoleadores(tablaActual);},600000);
+setInterval(()=>{cargarTabla(tablaActual);cargarStats(statsActual,statsTipo);},600000);
 </script>
 </body>
 </html>
