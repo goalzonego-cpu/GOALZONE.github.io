@@ -20,6 +20,7 @@ nav{background:#fff;position:sticky;top:0;z-index:10;border-bottom:1px solid #ee
 .mobile-lupa-btn svg{width:21px;height:21px;color:#000}
 .hamburger{padding:18px 12px 18px 8px;cursor:pointer;display:flex;flex-direction:column;gap:4px;flex-shrink:0}
 .hamburger span{width:22px;height:2px;background:#000;border-radius:2px;display:block}
+/* IDIOMA AL LADO DE LA LUPA - COMO EN LA FOTO */
 .lang-dropdown{position:relative;flex-shrink:0;margin-left:auto}
 .lang-current{background:transparent;border:none;cursor:pointer;font-family:'Inter',Arial,sans-serif;font-size:13px;font-weight:600;color:#333;letter-spacing:.3px;display:flex;align-items:center;gap:6px;padding:10px 4px;white-space:nowrap}
 .lang-current span{font-size:11px;color:#666}
@@ -236,6 +237,7 @@ footer{background:#000;color:#666;text-align:center;padding:40px 20px;border-top
   </select>
 </div>
 </div>
+<!-- IDIOMA AL LADO DE LA LUPA, COMO EN LA FOTO -->
 <div class="lang-dropdown" id="langDropdown">
   <button class="lang-current" id="langCurrent" onclick="document.getElementById('langMenu').classList.toggle('open')"><span id="langCurrentLabel">ESPAÑOL</span><span>∨</span></button>
   <div class="lang-menu" id="langMenu">
@@ -304,7 +306,11 @@ footer{background:#000;color:#666;text-align:center;padding:40px 20px;border-top
     <div class="live-scroll" id="live-scroll"></div>
   </div>
 </div>
-<div class="hero-wrap"><div class="hero" id="hero"><div class="hero-bg"></div></div></div>
+<div class="hero-wrap">
+  <div class="hero" id="hero">
+    <div class="hero-bg"></div>
+  </div>
+</div>
 
 <div class="news-zone" id="newsZone">
   <div class="news-paper">
@@ -315,9 +321,9 @@ footer{background:#000;color:#666;text-align:center;padding:40px 20px;border-top
         <span class="news-tag" id="tagNewsletter">NEWSLETTER DIARIA</span>
       </div>
     </div>
-    <div id="newsContent"><p style="color:#666;font-family:Georgia,serif">Cargando noticias...</p></div>
+    <div id="newsContent"><p style="color:#666;font-family:Georgia,serif">Cargando noticias verificadas de fuentes reales...</p></div>
     <div id="derbisBox"></div>
-    <div class="news-verified" id="newsVerified">Titulares con fuente y enlace a la original. Traducción automática de GOALZONE.</div>
+    <div class="news-verified" id="newsVerified">Solo se publican titulares con fuente, enlace y fecha real. Si no hay noticia verificada, no se publica nada.</div>
   </div>
 </div>
 
@@ -327,20 +333,38 @@ footer{background:#000;color:#666;text-align:center;padding:40px 20px;border-top
     <span class="apple-live" id="appleLiveBadge">● EN VIVO</span>
   </div>
   <div class="apple-grid">
-    <div class="apple-card"><h3 id="finalTitle">Resultados</h3><div class="sub" id="finalSub">Últimos partidos</div><div id="finalList"><div class="apple-row">Cargando...</div></div></div>
-    <div class="apple-card"><h3 id="tituloProximos">Próximos partidos</h3><div class="sub" id="nextSub">No te pierdas ninguno</div><div id="nextList"><div class="apple-row">Cargando...</div></div></div>
+    <div class="apple-card">
+      <h3 id="finalTitle">Resultados</h3><div class="sub" id="finalSub">Últimos partidos</div>
+      <div id="finalList"><div class="apple-row">Cargando resultados...</div></div>
+    </div>
+    <div class="apple-card">
+      <h3 id="tituloProximos">Próximos partidos</h3><div class="sub" id="nextSub">No te pierdas ninguno</div>
+      <div id="nextList"><div class="apple-row">Cargando próximos...</div></div>
+    </div>
   </div>
 </div>
 
-<div class="section" id="redes"><h2>Redes</h2><p>Síguenos en todas nuestras plataformas.</p><div class="redes"><a href="https://www.tiktok.com/@goalzone_go" target="_blank">TikTok @goalzone_go</a><a href="#">Instagram</a></div></div>
+<div class="section" id="redes"><h2>Redes</h2><p>Síguenos en todas nuestras plataformas para no perderte nada.</p><div class="redes"><a href="https://www.tiktok.com/@goalzone_go" target="_blank">TikTok @goalzone_go</a><a href="#">Instagram</a></div></div>
 <div class="section" id="nosotros" style="padding:0;background:transparent;border:none">
   <div class="about-grid">
     <div class="section" style="margin:0">
       <div style="display:inline-block;background:#fff;color:#000;padding:5px 12px;border-radius:100px;font-size:10px;font-weight:800;margin-bottom:14px">NUESTRA HISTORIA</div>
-      <div class="about-text"><h2>El fútbol no son solo 90 minutos.</h2><p><b>Queremos contar el fútbol de una forma diferente, combinando creatividad, objetividad y pasión para que cada aficionado pueda disfrutar, descubrir y opinar sobre este deporte.</b></p><p>Desde las grandes estrellas hasta las historias que muchas veces pasan desapercibidas, desde Goalzone_go buscamos ir más allá del resultado: analizar, informar y entretener con nuestro estilo único.</p><p>Porque el fútbol no son solo 90 minutos. Son historias, opiniones, emociones, polémicas, curiosidades y momentos que merecen ser contados.</p></div>
+      <div class="about-text">
+        <h2>El fútbol no son solo 90 minutos.</h2>
+        <p><b>Queremos contar el fútbol de una forma diferente, combinando creatividad, objetividad y pasión para que cada aficionado pueda disfrutar, descubrir y opinar sobre este deporte.</b></p>
+        <p>Desde las grandes estrellas hasta las historias que muchas veces pasan desapercibidas, desde Goalzone_go buscamos ir más allá del resultado: analizar, informar y entretener con nuestro estilo único.</p>
+        <p>Porque el fútbol no son solo 90 minutos. Son historias, opiniones, emociones, polémicas, curiosidades y momentos que merecen ser contados.</p>
+      </div>
       <a class="btn-about" href="acerca.html">Conoce nuestra historia completa →</a>
     </div>
-    <div class="carousel-about" id="carouselAbout"><div class="tag-about">TikTok @goalzone_go</div><img class="active" src="tk1.jpg"><img src="tk2.jpg"><img src="tk3.jpg"><img src="tk4.jpg"><div class="dots-about" id="dotsAbout"><span class="active"></span><span></span><span></span><span></span></div></div>
+    <div class="carousel-about" id="carouselAbout">
+      <div class="tag-about">TikTok @goalzone_go</div>
+      <img class="active" src="tk1.jpg">
+      <img src="tk2.jpg">
+      <img src="tk3.jpg">
+      <img src="tk4.jpg">
+      <div class="dots-about" id="dotsAbout"><span class="active"></span><span></span><span></span><span></span></div>
+    </div>
   </div>
 </div>
 <footer><p>© 2026 GOALZONE</p><a class="tiktok-btn" href="https://www.tiktok.com/@goalzone_go" target="_blank">Ver en TikTok @goalzone_go</a></footer>
@@ -348,13 +372,25 @@ footer{background:#000;color:#666;text-align:center;padding:40px 20px;border-top
 function openMenu(){document.getElementById('sideMenu').classList.add('show');document.getElementById('overlay').classList.add('show')}
 function closeMenu(){document.getElementById('sideMenu').classList.remove('show');document.getElementById('overlay').classList.remove('show')}
 function filtrar(cat){closeMenu();document.querySelectorAll('.nav-content a').forEach(a=>a.classList.remove('active'));let b=document.getElementById('btn-'+cat); if(b) b.classList.add('active');}
-function toggleMenu(tipo){let sub,parent;if(tipo==='ligas'){sub=document.getElementById('ligasSub');parent=document.getElementById('ligasParent');}else if(tipo==='comp'){sub=document.getElementById('compSub');parent=document.getElementById('compParent');}else if(tipo==='ligasAme'){sub=document.getElementById('ligasAmeSub');parent=document.getElementById('ligasAmeParent');}else{sub=document.getElementById(tipo+'Sub');parent=document.getElementById(tipo+'Parent');}if(sub)sub.classList.toggle('open');if(parent)parent.classList.toggle('open');}
-const searchModal=document.getElementById('searchModal');const mobileLupaBtn=document.getElementById('mobileLupaBtn');const closeSearch=document.getElementById('closeSearch');const buscadorMobile=document.getElementById('buscadorMobile');
+function toggleMenu(tipo){
+  let sub, parent;
+  if(tipo==='ligas'){ sub=document.getElementById('ligasSub'); parent=document.getElementById('ligasParent'); }
+  else if(tipo==='comp'){ sub=document.getElementById('compSub'); parent=document.getElementById('compParent'); }
+  else if(tipo==='ligasAme'){ sub=document.getElementById('ligasAmeSub'); parent=document.getElementById('ligasAmeParent'); }
+  else { sub=document.getElementById(tipo+'Sub'); parent=document.getElementById(tipo+'Parent'); }
+  if(sub) sub.classList.toggle('open');
+  if(parent) parent.classList.toggle('open');
+}
+const searchModal=document.getElementById('searchModal');
+const mobileLupaBtn=document.getElementById('mobileLupaBtn');
+const closeSearch=document.getElementById('closeSearch');
+const buscadorMobile=document.getElementById('buscadorMobile');
 mobileLupaBtn.addEventListener('click',()=>{searchModal.classList.add('open');setTimeout(()=>buscadorMobile.focus(),100)});
 closeSearch.addEventListener('click',()=>{searchModal.classList.remove('open')});
 searchModal.addEventListener('click',(e)=>{if(e.target===searchModal) searchModal.classList.remove('open')});
 let idx2=0;let aboutImgs=document.querySelectorAll('#carouselAbout img');let aboutDots=document.querySelectorAll('#dotsAbout span');
 setInterval(()=>{aboutImgs[idx2].classList.remove('active');aboutDots[idx2].classList.remove('active');idx2=(idx2+1)%aboutImgs.length;aboutImgs[idx2].classList.add('active');aboutDots[idx2].classList.add('active')},3000);
+// ===== IDIOMAS - TODO AUTOMÁTICO POR COMPETICIÓN =====
 const IDIOMAS={
   es:{nombre:"ESPAÑOL", label:"Actualidad", newsletter:"NEWSLETTER DIARIA", proximos:"Próximos partidos", marcador:"Resultados y próximos partidos", prioridad:["LaLiga","Champions","Premier","Serie A","Bundes","Ligue 1"], locale:"es-ES"},
   ca:{nombre:"CATALÀ", label:"Actualitat", newsletter:"NEWSLETTER DIÀRIA", proximos:"Propers partits", marcador:"Resultats i propers partits", prioridad:["LaLiga","Champions","Premier","Serie A","Bundes","Ligue 1"], locale:"ca-ES", catalan:true},
@@ -376,15 +412,27 @@ function cambiarIdioma(l){
   document.documentElement.lang=l;
   ponerFecha(); cargarNoticias(); cargarDerbisUltimos();
 }
-document.addEventListener('click',(e)=>{let dd=document.getElementById('langDropdown');if(dd && !dd.contains(e.target)) document.getElementById('langMenu').classList.remove('open');});
-function ponerFecha(){let hoy=new Date();let loc=(IDIOMAS[idioma]&&IDIOMAS[idioma].locale)||'es-ES';let texto=hoy.toLocaleDateString(loc,{weekday:'long',day:'numeric',month:'long',year:'numeric'});document.getElementById('fechaHoy').innerText=texto.charAt(0).toUpperCase()+texto.slice(1);}
+document.addEventListener('click',(e)=>{
+  let dd=document.getElementById('langDropdown');
+  if(dd && !dd.contains(e.target)) document.getElementById('langMenu').classList.remove('open');
+});
+function ponerFecha(){
+  let hoy=new Date();
+  let loc=(IDIOMAS[idioma]&&IDIOMAS[idioma].locale)||'es-ES';
+  let texto=hoy.toLocaleDateString(loc,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  texto=texto.charAt(0).toUpperCase()+texto.slice(1);
+  document.getElementById('fechaHoy').innerText=texto;
+}
 ponerFecha();
 const LIGAS = {"esp.1":"LaLiga","eng.1":"Premier","ger.1":"Bundes","ita.1":"Serie A","fra.1":"Ligue 1","uefa.champions":"Champions"};
 const PAGINAS_LIGA = {"LaLiga":"laliga.html","Premier":"premier.html","Bundes":"bundesliga.html","Serie A":"seriea.html","Ligue 1":"ligue1.html","Champions":"champions.html"};
 let ligaDelDia='esp.1';
-function prioridadLiga(ligaNombre){let orden=IDIOMAS[idioma].prioridad;let i=orden.indexOf(ligaNombre);return i===-1?99:i;}
-function ordenarPorDia(arr){return [...arr].sort((a,b)=>prioridadLiga(a.liga)-prioridadLiga(b.liga));}
-function paginaDe(ligaNombre){return PAGINAS_LIGA[ligaNombre]||'#';}
+function prioridadLiga(ligaNombre){
+  let orden=IDIOMAS[idioma].prioridad;
+  let i=orden.indexOf(ligaNombre); return i===-1?99:i;
+}
+function ordenarPorDia(arr){ return [...arr].sort((a,b)=>prioridadLiga(a.liga)-prioridadLiga(b.liga)); }
+function paginaDe(ligaNombre){ return PAGINAS_LIGA[ligaNombre]||'#'; }
 const DERBIS=[
   {nombre:"EL CLÁSICO", equipos:["RMA","BAR"], liga:"LaLiga"},
   {nombre:"DERBI MADRILEÑO", equipos:["RMA","ATM"], liga:"LaLiga"},
@@ -404,14 +452,27 @@ const DERBIS=[
   {nombre:"LE CLASSIQUE", equipos:["PSG","OM"], liga:"Ligue 1"},
 ];
 let ultimosTodos=[];
-function cargarDerbisUltimos(){cargarDerbis(ultimosTodos);}
+function cargarDerbisUltimos(){ cargarDerbis(ultimosTodos); }
 function cargarDerbis(todos){
-  ultimosTodos=todos;let box=document.getElementById('derbisBox');if(!box)return;if(!todos.length){box.innerHTML='';return;}
-  let ahora=new Date();let encontrados=[];
-  todos.forEach(p=>{if(p.state!=='pre')return;let diffDias=(new Date(p.date)-ahora)/86400000;if(diffDias<0||diffDias>14)return;let d=DERBIS.find(x=>x.equipos.includes(p.home)&&x.equipos.includes(p.away));if(d)encontrados.push({...p,derbi:d.nombre,dias:Math.max(0,Math.ceil(diffDias)));});
-  encontrados.sort((a,b)=>a.dias-b.dias||prioridadLiga(a.liga)-prioridadLiga(b.liga));
-  if(!encontrados.length){box.innerHTML='';return;}
-  let cfg=IDIOMAS[idioma];let textos={es:"FALTAN",ca:"FALTEN",en:"IN",fr:"DANS",de:"IN"};let diasTxt={es:"días",ca:"dies",en:"days",fr:"jours",de:"Tagen"};let tituloDerbi={es:"Clásicos y derbis",ca:"Clàssics i derbis",en:"Classics & derbies",fr:"Classiques & derbys",de:"Klassiker & Derbys"}[idioma];
+  ultimosTodos=todos;
+  let box=document.getElementById('derbisBox');
+  if(!box) return;
+  if(!todos.length){ box.innerHTML=''; return; }
+  let ahora=new Date();
+  let encontrados=[];
+  todos.forEach(p=>{
+    if(p.state!=='pre') return;
+    let diffDias=(new Date(p.date)-ahora)/86400000;
+    if(diffDias<0 || diffDias>14) return;
+    let d=DERBIS.find(x=>x.equipos.includes(p.home) && x.equipos.includes(p.away));
+    if(d) encontrados.push({...p, derbi:d.nombre, dias:Math.max(0,Math.ceil(diffDias))});
+  });
+  encontrados.sort((a,b)=>a.dias-b.dias || prioridadLiga(a.liga)-prioridadLiga(b.liga));
+  if(!encontrados.length){ box.innerHTML=''; return; }
+  let cfg=IDIOMAS[idioma];
+  let textos={es:"FALTAN", ca:"FALTEN", en:"IN", fr:"DANS", de:"IN"};
+  let diasTxt={es:"días", ca:"dies", en:"days", fr:"jours", de:"Tagen"};
+  let tituloDerbi={es:"Clásicos y derbis", ca:"Clàssics i derbis", en:"Classics & derbies", fr:"Classiques & derbys", de:"Klassiker & Derbys"}[idioma];
   let html=`<h3 style="font-family:Georgia,serif;font-size:22px;font-weight:900;margin:20px 0 8px">🔥 ${tituloDerbi}</h3>`;
   html+=encontrados.slice(0,3).map(p=>`<div class="derbi-card"><div><div style="font-size:11px;font-weight:900;color:#E10600">${p.derbi} • ${p.liga}</div><b>${p.home} vs ${p.away}</b><div style="font-size:12px;opacity:.7;margin-top:4px">${new Date(p.date).toLocaleDateString(cfg.locale,{weekday:'long',day:'numeric',month:'long'})}</div></div><a href="${paginaDe(p.liga)}" style="text-decoration:none"><span>${textos[idioma]} ${p.dias} ${diasTxt[idioma]} →</span></a></div>`).join('');
   box.innerHTML=html;
@@ -421,39 +482,62 @@ async function cargarLive(){
   for(let code in LIGAS){
     try{
       const r=await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${code}/scoreboard?season=2026`);
-      const d=await r.json();if(!d.events)continue;
-      d.events.forEach(ev=>{const comp=ev.competitions[0];const home=comp.competitors.find(c=>c.homeAway=='home');const away=comp.competitors.find(c=>c.homeAway=='away');todos.push({liga:LIGAS[code],ligaCode:code,home:home.team.abbreviation,away:away.team.abbreviation,homeLogo:home.team.logo,awayLogo:away.team.logo,score:`${home.score} - ${away.score}`,clock:comp.status.displayClock||comp.status.type.shortDetail,state:comp.status.type.state,isLive:comp.status.type.state=='in',date:ev.date});});
+      const d=await r.json();
+      if(!d.events) continue;
+      d.events.forEach(ev=>{
+        const comp=ev.competitions[0];
+        const home=comp.competitors.find(c=>c.homeAway=='home');
+        const away=comp.competitors.find(c=>c.homeAway=='away');
+        todos.push({liga:LIGAS[code],ligaCode:code,home:home.team.abbreviation,away:away.team.abbreviation,homeLogo:home.team.logo,awayLogo:away.team.logo,score:`${home.score} - ${away.score}`,clock:comp.status.displayClock || comp.status.type.shortDetail,state:comp.status.type.state,isLive:comp.status.type.state=='in',date:ev.date});
+      });
     }catch(e){}
   }
-  const enDirecto=todos.find(x=>x.isLive);const ahora=new Date();const finalReciente=todos.find(x=>x.state==='post'&&(ahora-new Date(x.date))/1000/60/60<=6);const proximoHoy=todos.find(x=>x.state==='pre');const ligaHoy=enDirecto||finalReciente||proximoHoy;if(ligaHoy){ligaDelDia=ligaHoy.ligaCode;}
-  const live=todos.filter(x=>x.isLive);const proximos=todos.filter(x=>x.state=='pre').slice(0,12);
+  const enDirecto=todos.find(x=>x.isLive);
+  const ahora=new Date();
+  const finalReciente=todos.find(x=>x.state==='post' && (ahora-new Date(x.date))/1000/60/60<=6);
+  const proximoHoy=todos.find(x=>x.state==='pre');
+  const ligaHoy=enDirecto||finalReciente||proximoHoy;
+  if(ligaHoy){ ligaDelDia=ligaHoy.ligaCode; }
+  const live=todos.filter(x=>x.isLive);
+  const proximos=todos.filter(x=>x.state=='pre').slice(0,12);
   document.getElementById('live-count').innerText=live.length>0?`● EN DIRECTO (${live.length})`:`● HOY 26/27`;
-  let html="";if(live.length>0){html+=ordenarPorDia(live).map(p=>`<span class="live-item"><span class="dot"></span><img src="${p.homeLogo}">${p.home} <b>${p.score}</b> <img src="${p.awayLogo}">${p.away} <span style="color:#E10600;font-weight:900;font-size:11px">${p.clock}</span></span>`).join('<span class="sep">|</span>');if(proximos.length)html+='<span class="sep">|</span><span style="color:#444;font-size:10px;font-weight:800">PRÓXIMOS</span><span class="sep">|</span>';}
+  let html="";
+  if(live.length>0){
+    html+=ordenarPorDia(live).map(p=>`<span class="live-item"><span class="dot"></span><img src="${p.homeLogo}">${p.home} <b>${p.score}</b> <img src="${p.awayLogo}">${p.away} <span style="color:#E10600;font-weight:900;font-size:11px">${p.clock}</span></span>`).join('<span class="sep">|</span>');
+    if(proximos.length) html+='<span class="sep">|</span><span style="color:#444;font-size:10px;font-weight:800">PRÓXIMOS</span><span class="sep">|</span>';
+  }
   html+=ordenarPorDia(proximos).map(p=>`<span class="live-item next"><img src="${p.homeLogo}">${p.home} <b>${p.home} - ${p.away}</b> <img src="${p.awayLogo}">${p.away} <span style="font-size:10px;color:#555">${p.clock}</span></span>`).join('<span class="sep">|</span>');
-  document.getElementById('live-scroll').innerHTML=html||'<span style="color:#666;font-size:12px">Sin partidos hoy</span>';
-  cargarApple(todos);cargarDerbis(todos);
+  document.getElementById('live-scroll').innerHTML=html || '<span style="color:#666;font-size:12px">Sin partidos hoy</span>';
+  cargarApple(todos); cargarDerbis(todos);
 }
 function cargarApple(todos){
   const ahora=new Date();
-  const finales=ordenarPorDia(todos.filter(x=>{if(x.state!=='post')return false;const diff=(ahora-new Date(x.date))/1000/60/60;return diff>=0&&diff<=6;})).slice(0,5);
+  const finales=ordenarPorDia(todos.filter(x=>{
+    if(x.state!=='post') return false;
+    const diff=(ahora-new Date(x.date))/1000/60/60;
+    return diff>=0 && diff<=6;
+  })).slice(0,5);
   const proximos=ordenarPorDia(todos.filter(x=>x.state=='pre')).slice(0,5);
   const finalBox=document.getElementById('finalList');
-  if(finales.length>0){document.getElementById('finalTitle').innerText='Resultados';document.getElementById('finalSub').innerText='Últimos partidos';finalBox.innerHTML=finales.map(p=>`<div class="apple-row"><span class="apple-badge" style="background:#eee">${p.liga.toUpperCase()}</span><img src="${p.homeLogo}"><span class="team">${p.home}</span><span class="apple-score">${p.score}</span><img src="${p.awayLogo}"><span class="team">${p.away}</span><span class="apple-badge final">FINAL</span><a class="apple-go" href="${paginaDe(p.liga)}" title="Ver ${p.liga}">→</a></div>`).join('');}
-  else{document.getElementById('finalTitle').innerText='Resultados';document.getElementById('finalSub').innerText='Próximos partidos';finalBox.innerHTML=proximos.map(p=>`<div class="apple-row"><span class="apple-badge" style="background:#eee">${p.liga.toUpperCase()}</span><img src="${p.homeLogo}"><span class="team">${p.home}</span><span class="apple-score" style="background:#f0f0f0;color:#000">VS</span><img src="${p.awayLogo}"><span class="team">${p.away}</span><span class="apple-badge">PRÓXIMO</span><a class="apple-go" href="${paginaDe(p.liga)}" title="Ver ${p.liga}">→</a></div>`).join('')||'<div class="apple-row">Sin partidos hoy</div>';}
-  document.getElementById('nextList').innerHTML=proximos.map(p=>`<div class="apple-row"><span class="apple-badge" style="background:#eee">${p.liga.toUpperCase()}</span><img src="${p.homeLogo}"><span class="team">${p.home} - ${p.away}</span><img src="${p.awayLogo}"><span class="apple-badge">${p.clock}</span><a class="apple-go" href="${paginaDe(p.liga)}" title="Ver ${p.liga}">→</a></div>`).join('')||'<div class="apple-row">Sin próximos hoy</div>';
+  if(finales.length>0){
+    document.getElementById('finalTitle').innerText='Resultados';
+    document.getElementById('finalSub').innerText='Últimos partidos';
+    finalBox.innerHTML=finales.map(p=>`<div class="apple-row"><span class="apple-badge" style="background:#eee">${p.liga.toUpperCase()}</span><img src="${p.homeLogo}"><span class="team">${p.home}</span><span class="apple-score">${p.score}</span><img src="${p.awayLogo}"><span class="team">${p.away}</span><span class="apple-badge final">FINAL</span><a class="apple-go" href="${paginaDe(p.liga)}" title="Ver ${p.liga}">→</a></div>`).join('');
+  } else {
+    document.getElementById('finalTitle').innerText='Resultados';
+    document.getElementById('finalSub').innerText='Próximos partidos';
+    finalBox.innerHTML=proximos.map(p=>`<div class="apple-row"><span class="apple-badge" style="background:#eee">${p.liga.toUpperCase()}</span><img src="${p.homeLogo}"><span class="team">${p.home}</span><span class="apple-score" style="background:#f0f0f0;color:#000">VS</span><img src="${p.awayLogo}"><span class="team">${p.away}</span><span class="apple-badge">PRÓXIMO</span><a class="apple-go" href="${paginaDe(p.liga)}" title="Ver ${p.liga}">→</a></div>`).join('') || '<div class="apple-row">Sin partidos hoy</div>';
+  }
+  document.getElementById('nextList').innerHTML=proximos.map(p=>`<div class="apple-row"><span class="apple-badge" style="background:#eee">${p.liga.toUpperCase()}</span><img src="${p.homeLogo}"><span class="team">${p.home} - ${p.away}</span><img src="${p.awayLogo}"><span class="apple-badge">${p.clock}</span><a class="apple-go" href="${paginaDe(p.liga)}" title="Ver ${p.liga}">→</a></div>`).join('') || '<div class="apple-row">Sin próximos hoy</div>';
   document.getElementById('nextSub').innerText='Pulsa → para ir a su competición';
-  const liveCount=todos.filter(x=>x.isLive).length;document.getElementById('appleLiveBadge').innerText=liveCount>0?`● EN VIVO (${liveCount})`:'● HOY';
+  const liveCount=todos.filter(x=>x.isLive).length;
+  document.getElementById('appleLiveBadge').innerText=liveCount>0?`● EN VIVO (${liveCount})`:'● HOY';
 }
-// ===== LEGAL: SOLO TITULAR + 1 FRASE CORTA MAX 140 CARACTERES + FUENTE + ENLACE =====
-function limpiarTextoLegal(t){
+function limpiarTexto(t){
   if(!t) return '';
-  let d=document.createElement('div'); d.innerHTML=t;
-  let txt=d.textContent.trim().replace(/\s+/g,' ');
-  txt=txt.split('. ')[0];
-  if(txt.length>140) txt=txt.slice(0,137)+'...';
-  if(txt && !txt.endsWith('.') && !txt.endsWith('...')) txt+='.';
-  return txt;
+  let d=document.createElement('div'); d.innerHTML=t; return d.textContent.trim().replace(/\s+/g,' ').slice(0,220);
 }
+// ===== TRADUCCIÓN: ESPN DA TODO EN INGLÉS, AQUÍ SE PASA AL IDIOMA ELEGIDO =====
 let cacheTraduccion={};
 async function traducirTexto(texto, destino){
   if(!texto || destino==='en') return texto;
@@ -463,35 +547,53 @@ async function traducirTexto(texto, destino){
     const r=await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(texto)}&langpair=en|${destino}`);
     const d=await r.json();
     let t=d?.responseData?.translatedText||texto;
-    cacheTraduccion[clave]=t; return t;
+    cacheTraduccion[clave]=t;
+    return t;
   }catch(e){ return texto; }
 }
-function tiempoHace(fecha){try{let diff=(Date.now()-new Date(fecha))/1000/60;if(diff<60)return `Hace ${Math.max(1,Math.round(diff))} min`;if(diff<1440)return `Hace ${Math.round(diff/60)} h`;return new Date(fecha).toLocaleDateString('es-ES',{day:'numeric',month:'long'});}catch(e){return '';}}
+function tiempoHace(fecha){
+  try{
+    let diff=(Date.now()-new Date(fecha))/1000/60;
+    if(diff<60) return `Hace ${Math.max(1,Math.round(diff))} min`;
+    if(diff<1440) return `Hace ${Math.round(diff/60)} h`;
+    return new Date(fecha).toLocaleDateString('es-ES',{day:'numeric',month:'long'});
+  }catch(e){ return ''; }
+}
 async function cargarNoticias(){
-  let noticias=[];let cfg=IDIOMAS[idioma];
+  let noticias=[];
+  let cfg=IDIOMAS[idioma];
   for(let code of Object.keys(LIGAS)){
     try{
       const r=await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${code}/news`);
-      const d=await r.json();let arts=d.articles||[];
+      const d=await r.json();
+      let arts=d.articles||[];
       arts.forEach(a=>{
         let titulo=(a.headline||'').trim();
         let enlace=(a.links && a.links.web && a.links.web.href) || a.links?.web?.href || '';
         let fecha=a.published||a.lastModified||'';
-        if(!titulo||titulo.length<15)return;if(!enlace||!enlace.startsWith('http'))return;if(!fecha)return;
-        let img='';if(a.images&&a.images[0])img=a.images[0].url||'';
-        let desc=limpiarTextoLegal(a.description||'');
-        if(noticias.some(n=>n.titulo===titulo))return;
+        if(!titulo || titulo.length<15) return;
+        if(!enlace || !enlace.startsWith('http')) return;
+        if(!fecha) return;
+        let img='';
+        if(a.images && a.images[0]) img=a.images[0].url||'';
+        let desc=limpiarTexto(a.description||'');
+        if(noticias.some(n=>n.titulo===titulo)) return;
         noticias.push({titulo, tituloOriginal:titulo, enlace, fecha, img, desc, descOriginal:desc, fuente:'ESPN • '+LIGAS[code], autor:(a.byline||'ESPN').replace('By ','')});
       });
     }catch(e){}
   }
   noticias.sort((a,b)=>{
-    let la=a.fuente.split('• ')[1]||'';let lb=b.fuente.split('• ')[1]||'';
-    let pa=prioridadLiga(la);let pb=prioridadLiga(lb);if(pa!==pb)return pa-pb;
-    if(idioma==='ca'){let caA=/Barça|Barcelona|Girona|Espanyol/i.test(a.titulo)?0:1;let caB=/Barça|Barcelona|Girona|Espanyol/i.test(b.titulo)?0:1;if(caA!==caB)return caA-caB;}
+    let la=a.fuente.split('• ')[1]||''; let lb=b.fuente.split('• ')[1]||'';
+    let pa=prioridadLiga(la); let pb=prioridadLiga(lb);
+    if(pa!==pb) return pa-pb;
+    if(idioma==='ca'){
+      let caA=/Barça|Barcelona|Girona|Espanyol/i.test(a.titulo)?0:1;
+      let caB=/Barça|Barcelona|Girona|Espanyol/i.test(b.titulo)?0:1;
+      if(caA!==caB) return caA-caB;
+    }
     return new Date(b.fecha)-new Date(a.fecha);
   });
-  noticias=noticias.slice(0,12);
+  noticias=noticias.slice(0,6);
   if(idioma!=='en'){
     for(let n of noticias){
       n.titulo=await traducirTexto(n.tituloOriginal, idioma);
@@ -499,21 +601,37 @@ async function cargarNoticias(){
     }
   }
   const box=document.getElementById('newsContent');
-  if(!noticias.length){box.innerHTML='<p style="color:#666;font-family:Georgia,serif">Sin noticias verificadas.</p>';return;}
-  let main=noticias[0];let side=noticias[1];let resto=noticias.slice(2);
-  let leer={es:"Leer en la fuente →",ca:"Llegir a la font →",en:"Read at source →",fr:"Lire à la source →",de:"Quelle lesen →"}[idioma];
-  let traducido={es:"Traducción automática de GOALZONE",ca:"Traducció automàtica de GOALZONE",en:"Automatic translation by GOALZONE",fr:"Traduction automatique par GOALZONE",de:"Automatische Übersetzung von GOALZONE"}[idioma];
+  if(!noticias.length){
+    box.innerHTML='<p style="color:#666;font-family:Georgia,serif">Sin noticias verificadas en este momento. Vuelve en unos minutos, solo publicamos titulares con fuente real.</p>';
+    document.getElementById('newsVerified').innerText='0 titulares publicados • Solo fuentes reales verificadas.';
+    return;
+  }
+  let main=noticias[0];
+  let side=noticias[1];
+  let resto=noticias.slice(2);
+  let leer={es:"Leer en la fuente →", ca:"Llegir a la font →", en:"Read at source →", fr:"Lire à la source →", de:"Quelle lesen →"}[idioma];
   let html='<div class="news-grid">';
   html+=`<div class="news-main"><a href="${main.enlace}" target="_blank" rel="noopener">${main.img?`<img src="${main.img}" alt="">`:''}<div class="news-meta"><b>E</b> ${main.fuente} • ${tiempoHace(main.fecha)}</div><h3>${main.titulo}</h3>${main.desc?`<p>${main.desc}</p>`:''}<div class="news-meta">${main.autor} | ${leer}</div></a></div>`;
-  if(side){html+=`<div class="news-side"><a href="${side.enlace}" target="_blank" rel="noopener">${side.img?`<img src="${side.img}" alt="">`:''}<div class="news-meta"><b>E</b> ${side.fuente} • ${tiempoHace(side.fecha)}</div><h3>${side.titulo}</h3>${side.desc?`<p>${side.desc}</p>`:''}<div class="news-meta">${side.autor} | ${leer}</div></a></div>`;}
+  if(side){
+    html+=`<div class="news-side"><a href="${side.enlace}" target="_blank" rel="noopener">${side.img?`<img src="${side.img}" alt="">`:''}<div class="news-meta"><b>E</b> ${side.fuente} • ${tiempoHace(side.fecha)}</div><h3>${side.titulo}</h3>${side.desc?`<p>${side.desc}</p>`:''}<div class="news-meta">${side.autor} | ${leer}</div></a></div>`;
+  }
   html+='</div>';
-  if(resto.length){html+='<div class="news-list">';resto.forEach(n=>{html+=`<div class="news-item"><a href="${n.enlace}" target="_blank" rel="noopener"><div class="news-meta"><b>E</b> ${n.fuente} • ${tiempoHace(n.fecha)}</div><h4>${n.titulo}</h4>${n.desc?`<p>${n.desc}</p>`:''}<div class="news-meta">${n.autor} | ${leer}</div></a></div>`;});html+='</div>';}
+  if(resto.length){
+    html+='<div class="news-list">';
+    resto.forEach(n=>{
+      html+=`<div class="news-item"><a href="${n.enlace}" target="_blank" rel="noopener"><div class="news-meta"><b>E</b> ${n.fuente} • ${tiempoHace(n.fecha)}</div><h4>${n.titulo}</h4>${n.desc?`<p>${n.desc}</p>`:''}<div class="news-meta">${n.autor} | ${leer}</div></a></div>`;
+    });
+    html+='</div>';
+  }
   box.innerHTML=html;
-  document.getElementById('newsVerified').innerText=`${noticias.length} titulares • Fuente: ESPN • ${traducido} • Solo titular + resumen corto + enlace a la original.`;
+  document.getElementById('newsVerified').innerText=`${noticias.length} titulares • Fuente: ESPN • Traducido a ${IDIOMAS[idioma].nombre} • Prioridad: ${cfg.prioridad[0]}`;
 }
 cambiarIdioma(idioma);
-cargarLive();cargarNoticias();
-setInterval(cargarLive,60000);setInterval(cargarNoticias,600000);setInterval(ponerFecha,60000);
+cargarLive();
+cargarNoticias();
+setInterval(cargarLive,60000);
+setInterval(cargarNoticias,600000);
+setInterval(ponerFecha,60000);
 </script>
 </body>
 </html>
