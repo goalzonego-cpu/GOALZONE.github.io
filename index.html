@@ -20,6 +20,10 @@ nav{background:#fff;position:sticky;top:0;z-index:10;border-bottom:1px solid #ee
 .mobile-lupa-btn svg{width:21px;height:21px;color:#000}
 .hamburger{padding:18px 12px 18px 8px;cursor:pointer;display:flex;flex-direction:column;gap:4px;flex-shrink:0}
 .hamburger span{width:22px;height:2px;background:#000;border-radius:2px;display:block}
+/* IDIOMAS */
+.lang-bar{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.lang-bar button{border:1px solid #ddd;background:#fff;color:#000;font-weight:900;font-size:11px;padding:8px 10px;border-radius:100px;cursor:pointer}
+.lang-bar button.active{background:#000;color:#fff;border-color:#000}
 .hero-wrap{max-width:1100px;margin:0 auto 28px;padding:0 24px}
 .hero{position:relative;width:100%;height:380px;border-radius:18px;overflow:hidden;background:#111;border:1px solid #1a1a1a}
 .hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1200') center/cover;animation:heroMove 20s ease-in-out infinite alternate}
@@ -37,7 +41,6 @@ nav{background:#fff;position:sticky;top:0;z-index:10;border-bottom:1px solid #ee
 .sep{color:#222}
 .live-item.next{color:#888}
 .live-item.next b{background:#1a1a1a;color:#777}
-/* RESULTADOS - AHORA MÁS PEQUEÑO, MÁS PROFESIONAL, DEBAJO DEL PERIÓDICO */
 .apple-zone{max-width:1100px;margin:0 auto 20px;padding:0 24px}
 .apple-zone-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:6px 0 12px}
 .apple-zone-head h2{font-size:22px;font-weight:900;letter-spacing:-.5px;line-height:1}
@@ -55,11 +58,8 @@ nav{background:#fff;position:sticky;top:0;z-index:10;border-bottom:1px solid #ee
 .apple-score{background:#000;color:#fff;padding:5px 8px;border-radius:6px;font-size:12px;font-weight:900;min-width:48px;text-align:center}
 .apple-badge{font-size:9px;font-weight:900;background:#D6FF00;padding:3px 7px;border-radius:100px;white-space:nowrap}
 .apple-badge.final{background:#eee}
-.apple-cta{margin-top:10px;display:flex;gap:8px;padding-top:10px}
-.apple-cta a{flex:1;text-align:center;text-decoration:none;font-weight:900;font-size:12px;padding:10px;border-radius:100px}
-.apple-cta a.primary{background:#0071e3;color:#fff}
-.apple-cta a.ghost{border:1px solid #ddd;color:#000}
-/* NOTICIAS - FONDO BLANCO */
+.apple-go{width:28px;height:28px;min-width:28px;background:#000;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:14px;font-weight:900;flex-shrink:0}
+.apple-go:hover{background:#0071e3}
 .news-zone{max-width:1100px;margin:0 auto 20px;padding:0 24px}
 .news-paper{background:#fff;color:#111;border-radius:22px;padding:26px 26px 10px;overflow:hidden}
 .news-head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #111;padding-bottom:12px;margin-bottom:18px;gap:12px;flex-wrap:wrap}
@@ -83,6 +83,9 @@ nav{background:#fff;position:sticky;top:0;z-index:10;border-bottom:1px solid #ee
 .news-item h4{font-family:Georgia,serif;font-size:17px;line-height:1.25;font-weight:900;margin:8px 0}
 .news-item p{font-size:13px;line-height:1.5;color:#555;font-family:Georgia,serif}
 .news-verified{font-size:11px;color:#666;margin-top:14px;padding:12px 0;border-top:1px solid #ddd}
+.derbi-card{background:#111;color:#fff;border-radius:16px;padding:16px;margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.derbi-card b{font-size:16px}
+.derbi-card span{font-size:11px;font-weight:900;background:#E10600;padding:7px 12px;border-radius:100px;white-space:nowrap}
 #overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;opacity:0;pointer-events:none;transition:.3s}
 #overlay.show{opacity:1;pointer-events:auto}
 #sideMenu{position:fixed;top:0;right:0;width:320px;height:100%;background:#fff;color:#000;z-index:30;transform:translateX(100%);transition:.3s;padding:24px;overflow-y:auto}
@@ -128,7 +131,7 @@ footer{background:#000;color:#666;text-align:center;padding:40px 20px;border-top
 .popular-box h3{color:#000;font-size:22px;font-weight:900;letter-spacing:-.5px;margin-bottom:14px}
 .popular-box a{display:block;color:#000;text-decoration:none;font-size:15px;font-weight:700;padding:12px 4px;border-bottom:1px solid rgba(0,0,0,.06)}
 .popular-box a:last-child{border-bottom:none}
-@media(max-width:1366px){#equiposWrap{display:none!important}}
+@media(max-width:1366px){#equiposWrap{display:none!important}.lang-bar{display:none}}
 @media(max-width:700px){
 .hero-wrap,.live-ticker-wrap,.apple-zone,.news-zone{padding:0 14px}
 .hero{height:190px}
@@ -227,6 +230,13 @@ footer{background:#000;color:#666;text-align:center;padding:40px 20px;border-top
   </select>
 </div>
 </div>
+<div class="lang-bar" id="langBar">
+  <button data-lang="es" class="active">ES</button>
+  <button data-lang="ca">CAT</button>
+  <button data-lang="en">EN</button>
+  <button data-lang="fr">FR</button>
+  <button data-lang="de">DE</button>
+</div>
 <button class="mobile-lupa-btn" id="mobileLupaBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6"/><path d="m21 21-4.3-4.3"/></svg></button>
 <div class="hamburger" onclick="openMenu()"><span></span><span></span><span></span></div>
 </nav>
@@ -277,6 +287,13 @@ footer{background:#000;color:#666;text-align:center;padding:40px 20px;border-top
 <a href="#redes" onclick="closeMenu()">REDES <small>Sociales</small></a>
 <a href="acerca.html">ACERCA DE NOSOTROS <small>Quiénes somos</small></a>
 <a href="contacto.html">CONTACTO <small>Goalzone.go@gmail.com</small></a>
+<div style="margin-top:18px"><b>IDIOMA / LANGUAGE</b><div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap">
+  <button onclick="cambiarIdioma('es')" style="padding:10px 14px;border-radius:100px;border:1px solid #ddd;background:#fff;font-weight:900">ES</button>
+  <button onclick="cambiarIdioma('ca')" style="padding:10px 14px;border-radius:100px;border:1px solid #ddd;background:#fff;font-weight:900">CAT</button>
+  <button onclick="cambiarIdioma('en')" style="padding:10px 14px;border-radius:100px;border:1px solid #ddd;background:#fff;font-weight:900">EN</button>
+  <button onclick="cambiarIdioma('fr')" style="padding:10px 14px;border-radius:100px;border:1px solid #ddd;background:#fff;font-weight:900">FR</button>
+  <button onclick="cambiarIdioma('de')" style="padding:10px 14px;border-radius:100px;border:1px solid #ddd;background:#fff;font-weight:900">DE</button>
+</div></div>
 </div>
 
 <div class="live-ticker-wrap">
@@ -291,37 +308,34 @@ footer{background:#000;color:#666;text-align:center;padding:40px 20px;border-top
   </div>
 </div>
 
-<!-- PERIÓDICO PRIMERO - FONDO BLANCO -->
 <div class="news-zone" id="newsZone">
   <div class="news-paper">
     <div class="news-head">
-      <h2>Actualidad</h2>
+      <h2 id="tituloActualidad">Actualidad</h2>
       <div class="news-head-right">
         <span class="news-date" id="fechaHoy">Cargando fecha...</span>
-        <span class="news-tag">NEWSLETTER DIARIA</span>
+        <span class="news-tag" id="tagNewsletter">NEWSLETTER DIARIA</span>
       </div>
     </div>
     <div id="newsContent"><p style="color:#666;font-family:Georgia,serif">Cargando noticias verificadas de fuentes reales...</p></div>
+    <div id="derbisBox"></div>
     <div class="news-verified" id="newsVerified">Solo se publican titulares con fuente, enlace y fecha real. Si no hay noticia verificada, no se publica nada.</div>
   </div>
 </div>
 
-<!-- RESULTADOS + PRÓXIMOS DEBAJO DEL PERIÓDICO, MÁS PEQUEÑO Y PROFESIONAL -->
 <div class="apple-zone">
   <div class="apple-zone-head">
-    <div><h2>Marcador <span>GOALZONE</span></h2><p>Resultados y próximos partidos</p></div>
+    <div><h2>Marcador <span>GOALZONE</span></h2><p id="subMarcador">Resultados y próximos partidos</p></div>
     <span class="apple-live" id="appleLiveBadge">● EN VIVO</span>
   </div>
   <div class="apple-grid">
     <div class="apple-card">
       <h3 id="finalTitle">Resultados</h3><div class="sub" id="finalSub">Últimos partidos</div>
       <div id="finalList"><div class="apple-row">Cargando resultados...</div></div>
-      <div class="apple-cta"><a class="primary" id="btnVerLigaFinal" href="laliga.html">Ver LaLiga →</a></div>
     </div>
     <div class="apple-card">
-      <h3>Próximos partidos</h3><div class="sub" id="nextSub">No te pierdas ninguno</div>
+      <h3 id="tituloProximos">Próximos partidos</h3><div class="sub" id="nextSub">No te pierdas ninguno</div>
       <div id="nextList"><div class="apple-row">Cargando próximos...</div></div>
-      <div class="apple-cta"><a class="primary" id="btnVerLigaNext" href="laliga.html">Ver LaLiga →</a></div>
     </div>
   </div>
 </div>
@@ -372,10 +386,31 @@ closeSearch.addEventListener('click',()=>{searchModal.classList.remove('open')})
 searchModal.addEventListener('click',(e)=>{if(e.target===searchModal) searchModal.classList.remove('open')});
 let idx2=0;let aboutImgs=document.querySelectorAll('#carouselAbout img');let aboutDots=document.querySelectorAll('#dotsAbout span');
 setInterval(()=>{aboutImgs[idx2].classList.remove('active');aboutDots[idx2].classList.remove('active');idx2=(idx2+1)%aboutImgs.length;aboutImgs[idx2].classList.add('active');aboutDots[idx2].classList.add('active')},3000);
-// FECHA ACTUAL AUTOMÁTICA
+// ===== IDIOMAS - TODO AUTOMÁTICO POR COMPETICIÓN =====
+const IDIOMAS={
+  es:{label:"Actualidad", newsletter:"NEWSLETTER DIARIA", proximos:"Próximos partidos", marcador:"Resultados y próximos partidos", espnLang:"es", prioridad:["LaLiga","Champions","Premier","Serie A","Bundes","Ligue 1"], locale:"es-ES"},
+  ca:{label:"Actualitat", newsletter:"NEWSLETTER DIÀRIA", proximos:"Propers partits", marcador:"Resultats i propers partits", espnLang:"ca", prioridad:["LaLiga","Champions","Premier","Serie A","Bundes","Ligue 1"], locale:"ca-ES", catalan:true},
+  en:{label:"News", newsletter:"DAILY NEWSLETTER", proximos:"Upcoming matches", marcador:"Results & upcoming matches", espnLang:"en", prioridad:["Premier","Champions","LaLiga","Serie A","Bundes","Ligue 1"], locale:"en-GB"},
+  fr:{label:"Actualité", newsletter:"NEWSLETTER QUOTIDIENNE", proximos:"Prochains matchs", marcador:"Résultats & prochains matchs", espnLang:"fr", prioridad:["Ligue 1","Champions","LaLiga","Premier","Serie A","Bundes"], locale:"fr-FR"},
+  de:{label:"Aktuell", newsletter:"TÄGLICHER NEWSLETTER", proximos:"Nächste Spiele", marcador:"Ergebnisse & nächste Spiele", espnLang:"de", prioridad:["Bundes","Champions","LaLiga","Premier","Serie A","Ligue 1"], locale:"de-DE"},
+};
+let idioma=localStorage.getItem('goalzone_lang')||'es';
+function cambiarIdioma(l){
+  idioma=l; localStorage.setItem('goalzone_lang',l);
+  document.querySelectorAll('#langBar button').forEach(b=>b.classList.toggle('active',b.dataset.lang===l));
+  let cfg=IDIOMAS[l];
+  document.getElementById('tituloActualidad').innerText=cfg.label;
+  document.getElementById('tagNewsletter').innerText=cfg.newsletter;
+  document.getElementById('tituloProximos').innerText=cfg.proximos;
+  document.getElementById('subMarcador').innerText=cfg.marcador;
+  document.documentElement.lang=l;
+  ponerFecha(); cargarNoticias(); cargarDerbisUltimos();
+}
+document.querySelectorAll('#langBar button').forEach(b=>b.addEventListener('click',()=>cambiarIdioma(b.dataset.lang)));
 function ponerFecha(){
   let hoy=new Date();
-  let texto=hoy.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  let loc=(IDIOMAS[idioma]&&IDIOMAS[idioma].locale)||'es-ES';
+  let texto=hoy.toLocaleDateString(loc,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   texto=texto.charAt(0).toUpperCase()+texto.slice(1);
   document.getElementById('fechaHoy').innerText=texto;
 }
@@ -383,8 +418,57 @@ ponerFecha();
 const LIGAS = {"esp.1":"LaLiga","eng.1":"Premier","ger.1":"Bundes","ita.1":"Serie A","fra.1":"Ligue 1","uefa.champions":"Champions"};
 const PAGINAS_LIGA = {"LaLiga":"laliga.html","Premier":"premier.html","Bundes":"bundesliga.html","Serie A":"seriea.html","Ligue 1":"ligue1.html","Champions":"champions.html"};
 let ligaDelDia='esp.1';
-function prioridadLiga(ligaNombre){ if(ligaNombre===LIGAS[ligaDelDia]) return 0; if(ligaNombre==='Champions') return 1; return 2; }
+function prioridadLiga(ligaNombre){
+  let orden=IDIOMAS[idioma].prioridad;
+  let i=orden.indexOf(ligaNombre); return i===-1?99:i;
+}
 function ordenarPorDia(arr){ return [...arr].sort((a,b)=>prioridadLiga(a.liga)-prioridadLiga(b.liga)); }
+function paginaDe(ligaNombre){ return PAGINAS_LIGA[ligaNombre]||'#'; }
+// ===== CLÁSICOS Y DERBIS - SE ANUNCIAN SOLOS =====
+const DERBIS=[
+  {nombre:"EL CLÁSICO", equipos:["RMA","BAR"], liga:"LaLiga"},
+  {nombre:"DERBI MADRILEÑO", equipos:["RMA","ATM"], liga:"LaLiga"},
+  {nombre:"DERBI SEVILLANO", equipos:["SEV","BET"], liga:"LaLiga"},
+  {nombre:"DERBI VASCO", equipos:["ATH","RSO"], liga:"LaLiga"},
+  {nombre:"DERBI VALENCIANO", equipos:["VAL","LEV"], liga:"LaLiga"},
+  {nombre:"DERBI CATALÁN", equipos:["BAR","ESP"], liga:"LaLiga"},
+  {nombre:"DERBI DE MANCHESTER", equipos:["MCI","MUN"], liga:"Premier"},
+  {nombre:"DERBI DEL NOROESTE", equipos:["LIV","MUN"], liga:"Premier"},
+  {nombre:"DERBI DE LONDRES", equipos:["ARS","CHE"], liga:"Premier"},
+  {nombre:"DERBI DEL NORTE DE LONDRES", equipos:["ARS","TOT"], liga:"Premier"},
+  {nombre:"DERBI DE MERSEYSIDE", equipos:["LIV","EVE"], liga:"Premier"},
+  {nombre:"DERBI DE MILÁN", equipos:["INT","MIL"], liga:"Serie A"},
+  {nombre:"DERBI DE ROMA", equipos:["ROM","LAZ"], liga:"Serie A"},
+  {nombre:"DERBI DE TURÍN", equipos:["JUV","TOR"], liga:"Serie A"},
+  {nombre:"DER KLASSIKER", equipos:["FCB","BVB"], liga:"Bundes"},
+  {nombre:"LE CLASSIQUE", equipos:["PSG","OM"], liga:"Ligue 1"},
+];
+let ultimosTodos=[];
+function cargarDerbisUltimos(){ cargarDerbis(ultimosTodos); }
+function cargarDerbis(todos){
+  ultimosTodos=todos;
+  let box=document.getElementById('derbisBox');
+  if(!box) return;
+  if(!todos.length){ box.innerHTML=''; return; }
+  let ahora=new Date();
+  let encontrados=[];
+  todos.forEach(p=>{
+    if(p.state!=='pre') return;
+    let diffDias=(new Date(p.date)-ahora)/86400000;
+    if(diffDias<0 || diffDias>14) return;
+    let d=DERBIS.find(x=>x.equipos.includes(p.home) && x.equipos.includes(p.away));
+    if(d) encontrados.push({...p, derbi:d.nombre, dias:Math.max(0,Math.ceil(diffDias))});
+  });
+  encontrados.sort((a,b)=>a.dias-b.dias || prioridadLiga(a.liga)-prioridadLiga(b.liga));
+  if(!encontrados.length){ box.innerHTML=''; return; }
+  let cfg=IDIOMAS[idioma];
+  let textos={es:"FALTAN", ca:"FALTEN", en:"IN", fr:"DANS", de:"IN"};
+  let diasTxt={es:"días", ca:"dies", en:"days", fr:"jours", de:"Tagen"};
+  let tituloDerbi={es:"Clásicos y derbis", ca:"Clàssics i derbis", en:"Classics & derbies", fr:"Classiques & derbys", de:"Klassiker & Derbys"}[idioma];
+  let html=`<h3 style="font-family:Georgia,serif;font-size:22px;font-weight:900;margin:20px 0 8px">🔥 ${tituloDerbi}</h3>`;
+  html+=encontrados.slice(0,3).map(p=>`<div class="derbi-card"><div><div style="font-size:11px;font-weight:900;color:#E10600">${p.derbi} • ${p.liga}</div><b>${p.home} vs ${p.away}</b><div style="font-size:12px;opacity:.7;margin-top:4px">${new Date(p.date).toLocaleDateString(cfg.locale,{weekday:'long',day:'numeric',month:'long'})}</div></div><a href="${paginaDe(p.liga)}" style="text-decoration:none"><span>${textos[idioma]} ${p.dias} ${diasTxt[idioma]} →</span></a></div>`).join('');
+  box.innerHTML=html;
+}
 async function cargarLive(){
   let todos=[];
   for(let code in LIGAS){
@@ -416,17 +500,7 @@ async function cargarLive(){
   }
   html+=ordenarPorDia(proximos).map(p=>`<span class="live-item next"><img src="${p.homeLogo}">${p.home} <b>${p.home} - ${p.away}</b> <img src="${p.awayLogo}">${p.away} <span style="font-size:10px;color:#555">${p.clock}</span></span>`).join('<span class="sep">|</span>');
   document.getElementById('live-scroll').innerHTML=html || '<span style="color:#666;font-size:12px">Sin partidos hoy</span>';
-  cargarApple(todos);
-}
-function actualizarBotonLiga(lista,btnId){
-  let btn=document.getElementById(btnId);
-  if(!btn || !lista.length) return;
-  // La liga que más partidos tiene en esa lista manda en el botón
-  let conteo={};
-  lista.forEach(p=>{ conteo[p.liga]=(conteo[p.liga]||0)+1; });
-  let ligaTop=Object.keys(conteo).sort((a,b)=>conteo[b]-conteo[a])[0];
-  btn.innerText=`Ver ${ligaTop} →`;
-  btn.href=PAGINAS_LIGA[ligaTop]||'laliga.html';
+  cargarApple(todos); cargarDerbis(todos);
 }
 function cargarApple(todos){
   const ahora=new Date();
@@ -440,17 +514,14 @@ function cargarApple(todos){
   if(finales.length>0){
     document.getElementById('finalTitle').innerText='Resultados';
     document.getElementById('finalSub').innerText='Últimos partidos';
-    finalBox.innerHTML=finales.map(p=>`<div class="apple-row"><span class="apple-badge" style="background:#eee">${p.liga.toUpperCase()}</span><img src="${p.homeLogo}"><span class="team">${p.home}</span><span class="apple-score">${p.score}</span><img src="${p.awayLogo}"><span class="team">${p.away}</span><span class="apple-badge final">FINAL</span></div>`).join('');
-    actualizarBotonLiga(finales,'btnVerLigaFinal');
+    finalBox.innerHTML=finales.map(p=>`<div class="apple-row"><span class="apple-badge" style="background:#eee">${p.liga.toUpperCase()}</span><img src="${p.homeLogo}"><span class="team">${p.home}</span><span class="apple-score">${p.score}</span><img src="${p.awayLogo}"><span class="team">${p.away}</span><span class="apple-badge final">FINAL</span><a class="apple-go" href="${paginaDe(p.liga)}" title="Ver ${p.liga}">→</a></div>`).join('');
   } else {
     document.getElementById('finalTitle').innerText='Resultados';
     document.getElementById('finalSub').innerText='Próximos partidos';
-    finalBox.innerHTML=proximos.map(p=>`<div class="apple-row"><span class="apple-badge" style="background:#eee">${p.liga.toUpperCase()}</span><img src="${p.homeLogo}"><span class="team">${p.home}</span><span class="apple-score" style="background:#f0f0f0;color:#000">VS</span><img src="${p.awayLogo}"><span class="team">${p.away}</span><span class="apple-badge">PRÓXIMO</span></div>`).join('') || '<div class="apple-row">Sin partidos hoy</div>';
-    actualizarBotonLiga(proximos,'btnVerLigaFinal');
+    finalBox.innerHTML=proximos.map(p=>`<div class="apple-row"><span class="apple-badge" style="background:#eee">${p.liga.toUpperCase()}</span><img src="${p.homeLogo}"><span class="team">${p.home}</span><span class="apple-score" style="background:#f0f0f0;color:#000">VS</span><img src="${p.awayLogo}"><span class="team">${p.away}</span><span class="apple-badge">PRÓXIMO</span><a class="apple-go" href="${paginaDe(p.liga)}" title="Ver ${p.liga}">→</a></div>`).join('') || '<div class="apple-row">Sin partidos hoy</div>';
   }
-  document.getElementById('nextList').innerHTML=proximos.map(p=>`<div class="apple-row"><span class="apple-badge" style="background:#eee">${p.liga.toUpperCase()}</span><img src="${p.homeLogo}"><span class="team">${p.home} - ${p.away}</span><img src="${p.awayLogo}"><span class="apple-badge">${p.clock}</span></div>`).join('') || '<div class="apple-row">Sin próximos hoy</div>';
-  document.getElementById('nextSub').innerText='No te pierdas ninguno';
-  actualizarBotonLiga(proximos,'btnVerLigaNext');
+  document.getElementById('nextList').innerHTML=proximos.map(p=>`<div class="apple-row"><span class="apple-badge" style="background:#eee">${p.liga.toUpperCase()}</span><img src="${p.homeLogo}"><span class="team">${p.home} - ${p.away}</span><img src="${p.awayLogo}"><span class="apple-badge">${p.clock}</span><a class="apple-go" href="${paginaDe(p.liga)}" title="Ver ${p.liga}">→</a></div>`).join('') || '<div class="apple-row">Sin próximos hoy</div>';
+  document.getElementById('nextSub').innerText='Pulsa → para ir a su competición';
   const liveCount=todos.filter(x=>x.isLive).length;
   document.getElementById('appleLiveBadge').innerText=liveCount>0?`● EN VIVO (${liveCount})`:'● HOY';
 }
@@ -468,9 +539,11 @@ function tiempoHace(fecha){
 }
 async function cargarNoticias(){
   let noticias=[];
+  let cfg=IDIOMAS[idioma];
   for(let code of Object.keys(LIGAS)){
     try{
-      const r=await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${code}/news`);
+      let r=await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${code}/news?lang=${cfg.espnLang}`);
+      if(!r.ok) r=await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${code}/news`);
       const d=await r.json();
       let arts=d.articles||[];
       arts.forEach(a=>{
@@ -489,9 +562,14 @@ async function cargarNoticias(){
     }catch(e){}
   }
   noticias.sort((a,b)=>{
-    let pa=a.fuente.includes(LIGAS[ligaDelDia])?0:1;
-    let pb=b.fuente.includes(LIGAS[ligaDelDia])?0:1;
+    let la=a.fuente.split('• ')[1]||''; let lb=b.fuente.split('• ')[1]||'';
+    let pa=prioridadLiga(la); let pb=prioridadLiga(lb);
     if(pa!==pb) return pa-pb;
+    if(idioma==='ca'){
+      let caA=/Barça|Barcelona|Girona|Espanyol/i.test(a.titulo)?0:1;
+      let caB=/Barça|Barcelona|Girona|Espanyol/i.test(b.titulo)?0:1;
+      if(caA!==caB) return caA-caB;
+    }
     return new Date(b.fecha)-new Date(a.fecha);
   });
   noticias=noticias.slice(0,6);
@@ -504,22 +582,24 @@ async function cargarNoticias(){
   let main=noticias[0];
   let side=noticias[1];
   let resto=noticias.slice(2);
+  let leer={es:"Leer en la fuente →", ca:"Llegir a la font →", en:"Read at source →", fr:"Lire à la source →", de:"Quelle lesen →"}[idioma];
   let html='<div class="news-grid">';
-  html+=`<div class="news-main"><a href="${main.enlace}" target="_blank" rel="noopener">${main.img?`<img src="${main.img}" alt="">`:''}<div class="news-meta"><b>E</b> ${main.fuente} • ${tiempoHace(main.fecha)}</div><h3>${main.titulo}</h3>${main.desc?`<p>${main.desc}</p>`:''}<div class="news-meta">${main.autor} | Leer en la fuente →</div></a></div>`;
+  html+=`<div class="news-main"><a href="${main.enlace}" target="_blank" rel="noopener">${main.img?`<img src="${main.img}" alt="">`:''}<div class="news-meta"><b>E</b> ${main.fuente} • ${tiempoHace(main.fecha)}</div><h3>${main.titulo}</h3>${main.desc?`<p>${main.desc}</p>`:''}<div class="news-meta">${main.autor} | ${leer}</div></a></div>`;
   if(side){
-    html+=`<div class="news-side"><a href="${side.enlace}" target="_blank" rel="noopener">${side.img?`<img src="${side.img}" alt="">`:''}<div class="news-meta"><b>E</b> ${side.fuente} • ${tiempoHace(side.fecha)}</div><h3>${side.titulo}</h3>${side.desc?`<p>${side.desc}</p>`:''}<div class="news-meta">${side.autor} | Leer en la fuente →</div></a></div>`;
+    html+=`<div class="news-side"><a href="${side.enlace}" target="_blank" rel="noopener">${side.img?`<img src="${side.img}" alt="">`:''}<div class="news-meta"><b>E</b> ${side.fuente} • ${tiempoHace(side.fecha)}</div><h3>${side.titulo}</h3>${side.desc?`<p>${side.desc}</p>`:''}<div class="news-meta">${side.autor} | ${leer}</div></a></div>`;
   }
   html+='</div>';
   if(resto.length){
     html+='<div class="news-list">';
     resto.forEach(n=>{
-      html+=`<div class="news-item"><a href="${n.enlace}" target="_blank" rel="noopener"><div class="news-meta"><b>E</b> ${n.fuente} • ${tiempoHace(n.fecha)}</div><h4>${n.titulo}</h4>${n.desc?`<p>${n.desc}</p>`:''}<div class="news-meta">${n.autor} | Leer →</div></a></div>`;
+      html+=`<div class="news-item"><a href="${n.enlace}" target="_blank" rel="noopener"><div class="news-meta"><b>E</b> ${n.fuente} • ${tiempoHace(n.fecha)}</div><h4>${n.titulo}</h4>${n.desc?`<p>${n.desc}</p>`:''}<div class="news-meta">${n.autor} | ${leer}</div></a></div>`;
     });
     html+='</div>';
   }
   box.innerHTML=html;
-  document.getElementById('newsVerified').innerText=`${noticias.length} titulares verificados • Fuente: ESPN • Cada titular abre su fuente original. Nada inventado.`;
+  document.getElementById('newsVerified').innerText=`${noticias.length} titulares verificados • Fuente: ESPN • Idioma: ${idioma.toUpperCase()} • Prioridad: ${cfg.prioridad[0]} • Cada titular abre su fuente original.`;
 }
+cambiarIdioma(idioma);
 cargarLive();
 cargarNoticias();
 setInterval(cargarLive,60000);
