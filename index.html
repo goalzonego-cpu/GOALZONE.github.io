@@ -58,7 +58,6 @@ nav{background:#fff;position:sticky;top:0;z-index:10;border-bottom:1px solid #ee
 .apple-cta a{flex:1;text-align:center;text-decoration:none;font-weight:900;font-size:12px;padding:11px;border-radius:100px}
 .apple-cta a.primary{background:#0071e3;color:#fff}
 .apple-cta a.ghost{border:1px solid #ddd;color:#000}
-/* ===== NOTICIAS ESTILO EL PAÍS ===== */
 .news-zone{max-width:1100px;margin:0 auto 20px;padding:0 24px}
 .news-paper{background:#f7f3ea;color:#111;border-radius:22px;padding:26px 26px 10px;overflow:hidden}
 .news-head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #111;padding-bottom:12px;margin-bottom:18px;gap:12px}
@@ -68,18 +67,29 @@ nav{background:#fff;position:sticky;top:0;z-index:10;border-bottom:1px solid #ee
 .news-main a,.news-side a,.news-list a{color:#111;text-decoration:none}
 .news-main h3{font-family:Georgia,serif;font-size:30px;line-height:1.15;font-weight:900;margin:10px 0 8px}
 .news-main h3:hover,.news-side h3:hover,.news-list h4:hover{text-decoration:underline}
-.news-main img{width:100%;height:280px;object-fit:cover;border-radius:8px;display:block}
 .news-main p{font-family:Georgia,serif;font-size:16px;line-height:1.5;color:#333}
 .news-meta{font-size:11px;font-weight:700;color:#666;text-transform:uppercase;letter-spacing:.5px;margin:10px 0 0}
 .news-meta b{color:#b58900;background:#f5e6a0;padding:2px 6px;border-radius:3px;margin-right:6px}
 .news-side h3{font-family:Georgia,serif;font-size:22px;line-height:1.2;font-weight:900;margin:10px 0 8px}
-.news-side img{width:100%;height:170px;object-fit:cover;border-radius:8px;display:block}
 .news-side p{font-family:Georgia,serif;font-size:14.5px;line-height:1.5;color:#444}
 .news-list{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px;border-top:1px solid #ddd;padding-top:18px}
 .news-item{border-top:2px solid #111;padding-top:10px}
 .news-item h4{font-family:Georgia,serif;font-size:17px;line-height:1.25;font-weight:900;margin:8px 0}
 .news-item p{font-size:13px;line-height:1.5;color:#555;font-family:Georgia,serif}
 .news-verified{font-size:11px;color:#666;margin-top:14px;padding:12px 0;border-top:1px solid #ddd}
+/* NUEVO: CRÓNICAS AUTOMÁTICAS */
+.cronica-head{display:flex;justify-content:space-between;align-items:center;border-top:2px solid #111;border-bottom:1px solid #ddd;padding:16px 0 10px;margin-top:20px;gap:10px}
+.cronica-head h3{font-family:Georgia,serif;font-size:24px;font-weight:900}
+.cronica-head span{font-size:11px;font-weight:900;background:#E10600;color:#fff;padding:7px 12px;border-radius:100px;white-space:nowrap}
+.cronica{display:grid;grid-template-columns:90px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid #ddd}
+.cronica-score{background:#111;color:#fff;border-radius:12px;padding:12px 6px;text-align:center;height:fit-content}
+.cronica-score b{font-size:20px;display:block}
+.cronica-score small{font-size:10px;opacity:.7}
+.cronica h4{font-family:Georgia,serif;font-size:21px;line-height:1.2;font-weight:900;margin:4px 0 6px}
+.cronica p{font-family:Georgia,serif;font-size:14.5px;line-height:1.55;color:#333}
+.cronica .pos{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
+.cronica .pos span{font-size:11px;font-weight:800;background:#fff;border:1px solid #ddd;padding:5px 10px;border-radius:100px}
+.cronica .pos span b{color:#E10600}
 #overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;opacity:0;pointer-events:none;transition:.3s}
 #overlay.show{opacity:1;pointer-events:auto}
 #sideMenu{position:fixed;top:0;right:0;width:320px;height:100%;background:#fff;color:#000;z-index:30;transform:translateX(100%);transition:.3s;padding:24px;overflow-y:auto}
@@ -135,7 +145,7 @@ footer{background:#000;color:#666;text-align:center;padding:40px 20px;border-top
 .news-list{grid-template-columns:1fr}
 .news-head h2{font-size:28px}
 .news-main h3{font-size:24px}
-.news-main img{height:200px}
+.cronica{grid-template-columns:1fr}
 .about-grid{grid-template-columns:1fr}
 .carousel-about{height:380px}
 .search-modal{padding-top:16px}
@@ -307,12 +317,13 @@ footer{background:#000;color:#666;text-align:center;padding:40px 20px;border-top
   </div>
 </div>
 
-<!-- ===== NOTICIAS ESTILO EL PAÍS - SOLO FUENTES REALES ===== -->
 <div class="news-zone" id="newsZone">
   <div class="news-paper">
-    <div class="news-head"><h2>Actualidad</h2><span>NEWSLETTER DIARIA</span></div>
+    <div class="news-head"><h2>Actualidad</h2><span>PERIÓDICO GOALZONE</span></div>
     <div id="newsContent"><p style="color:#666;font-family:Georgia,serif">Cargando noticias verificadas de fuentes reales...</p></div>
-    <div class="news-verified" id="newsVerified">Solo se publican titulares con fuente, enlace y fecha real. Si no hay noticia verificada, no se publica nada.</div>
+    <!-- CRÓNICAS AUTOMÁTICAS AL TERMINAR CADA PARTIDO -->
+    <div id="cronicasBox"></div>
+    <div class="news-verified" id="newsVerified">Crónicas propias generadas a partir del resultado real. Noticias externas solo con fuente, enlace y fecha real.</div>
   </div>
 </div>
 
@@ -364,6 +375,12 @@ let idx2=0;let aboutImgs=document.querySelectorAll('#carouselAbout img');let abo
 setInterval(()=>{aboutImgs[idx2].classList.remove('active');aboutDots[idx2].classList.remove('active');idx2=(idx2+1)%aboutImgs.length;aboutImgs[idx2].classList.add('active');aboutDots[idx2].classList.add('active')},3000);
 const LIGAS = {"esp.1":"LaLiga","eng.1":"Premier","ger.1":"Bundes","ita.1":"Serie A","fra.1":"Ligue 1","uefa.champions":"Champions"};
 let ligaDelDia='esp.1';
+function prioridadCronica(p){
+  // 1º Premier + fútbol español, 2º Champions / internacional, 3º resto
+  if(p.liga==='Premier' || p.liga==='LaLiga') return 0;
+  if(p.liga==='Champions') return 1;
+  return 2;
+}
 function prioridadLiga(ligaNombre){ if(ligaNombre===LIGAS[ligaDelDia]) return 0; if(ligaNombre==='Champions') return 1; return 2; }
 function ordenarPorDia(arr){ return [...arr].sort((a,b)=>prioridadLiga(a.liga)-prioridadLiga(b.liga)); }
 async function cargarLive(){
@@ -377,7 +394,16 @@ async function cargarLive(){
         const comp=ev.competitions[0];
         const home=comp.competitors.find(c=>c.homeAway=='home');
         const away=comp.competitors.find(c=>c.homeAway=='away');
-        todos.push({liga:LIGAS[code],ligaCode:code,home:home.team.abbreviation,away:away.team.abbreviation,homeLogo:home.team.logo,awayLogo:away.team.logo,score:`${home.score} - ${away.score}`,clock:comp.status.displayClock || comp.status.type.shortDetail,state:comp.status.type.state,isLive:comp.status.type.state=='in',date:ev.date});
+        // Goleadores del partido si ESPN los da
+        let goleadores=[];
+        try{
+          (comp.details||[]).forEach(det=>{
+            if(det.scoringPlay && det.athletesInvolved && det.athletesInvolved[0]){
+              goleadores.push(det.athletesInvolved[0].displayName + ' ' + (det.clock?.displayValue||''));
+            }
+          });
+        }catch(e){}
+        todos.push({liga:LIGAS[code],ligaCode:code,home:home.team.displayName||home.team.abbreviation,homeAbbr:home.team.abbreviation,away:away.team.displayName||away.team.abbreviation,awayAbbr:away.team.abbreviation,homeLogo:home.team.logo,awayLogo:away.team.logo,homeScore:parseInt(home.score||0),awayScore:parseInt(away.score||0),score:`${home.score} - ${away.score}`,clock:comp.status.displayClock || comp.status.type.shortDetail,state:comp.status.type.state,isLive:comp.status.type.state=='in',date:ev.date,goleadores,homeId:home.team.id,awayId:away.team.id});
       });
     }catch(e){}
   }
@@ -386,21 +412,19 @@ async function cargarLive(){
   const finalReciente=todos.find(x=>x.state==='post' && (ahora-new Date(x.date))/1000/60/60<=6);
   const proximoHoy=todos.find(x=>x.state==='pre');
   const ligaHoy=enDirecto||finalReciente||proximoHoy;
-  if(ligaHoy){
-    ligaDelDia=ligaHoy.ligaCode;
-    document.getElementById('appleHeadSub').innerText=`Hoy manda ${LIGAS[ligaDelDia]} • Lo demás abajo`;
-  }
+  if(ligaHoy){ ligaDelDia=ligaHoy.ligaCode; document.getElementById('appleHeadSub').innerText=`Hoy manda ${LIGAS[ligaDelDia]} • Lo demás abajo`; }
   const live=todos.filter(x=>x.isLive);
   const proximos=todos.filter(x=>x.state=='pre').slice(0,12);
   document.getElementById('live-count').innerText=live.length>0?`● EN DIRECTO (${live.length})`:`● HOY 26/27`;
   let html="";
   if(live.length>0){
-    html+=ordenarPorDia(live).map(p=>`<span class="live-item"><span class="dot"></span><img src="${p.homeLogo}">${p.home} <b>${p.score}</b> <img src="${p.awayLogo}">${p.away} <span style="color:#E10600;font-weight:900;font-size:11px">${p.clock}</span></span>`).join('<span class="sep">|</span>');
+    html+=ordenarPorDia(live).map(p=>`<span class="live-item"><span class="dot"></span><img src="${p.homeLogo}">${p.homeAbbr} <b>${p.score}</b> <img src="${p.awayLogo}">${p.awayAbbr} <span style="color:#E10600;font-weight:900;font-size:11px">${p.clock}</span></span>`).join('<span class="sep">|</span>');
     if(proximos.length) html+='<span class="sep">|</span><span style="color:#444;font-size:10px;font-weight:800">PRÓXIMOS</span><span class="sep">|</span>';
   }
-  html+=ordenarPorDia(proximos).map(p=>`<span class="live-item next"><img src="${p.homeLogo}">${p.home} <b>${p.home} - ${p.away}</b> <img src="${p.awayLogo}">${p.away} <span style="font-size:10px;color:#555">${p.clock}</span></span>`).join('<span class="sep">|</span>');
+  html+=ordenarPorDia(proximos).map(p=>`<span class="live-item next"><img src="${p.homeLogo}">${p.homeAbbr} <b>${p.homeAbbr} - ${p.awayAbbr}</b> <img src="${p.awayLogo}">${p.awayAbbr} <span style="font-size:10px;color:#555">${p.clock}</span></span>`).join('<span class="sep">|</span>');
   document.getElementById('live-scroll').innerHTML=html || '<span style="color:#666;font-size:12px">Sin partidos hoy</span>';
   cargarApple(todos);
+  cargarCronicas(todos);
 }
 function cargarApple(todos){
   const ahora=new Date();
@@ -414,57 +438,111 @@ function cargarApple(todos){
   if(finales.length>0){
     document.getElementById('finalTitle').innerText=`⚽ Resultados finales • ${LIGAS[ligaDelDia]}`;
     document.getElementById('finalSub').innerText='Final • Se borra a las 6h • La de hoy arriba';
-    finalBox.innerHTML=finales.map(p=>`<div class="apple-row"><span class="apple-badge" style="background:#eee">${p.liga.toUpperCase()}</span><img src="${p.homeLogo}"><span class="team">${p.home}</span><span class="apple-score">${p.score}</span><img src="${p.awayLogo}"><span class="team">${p.away}</span><span class="apple-badge final">FINAL</span></div>`).join('');
+    finalBox.innerHTML=finales.map(p=>`<div class="apple-row"><span class="apple-badge" style="background:#eee">${p.liga.toUpperCase()}</span><img src="${p.homeLogo}"><span class="team">${p.homeAbbr}</span><span class="apple-score">${p.score}</span><img src="${p.awayLogo}"><span class="team">${p.awayAbbr}</span><span class="apple-badge final">FINAL</span></div>`).join('');
     document.getElementById('finalMini').innerText='Este resultado desaparece a las 6h y entra el siguiente.';
   } else {
     document.getElementById('finalTitle').innerText='⚽ Resultados finales';
     document.getElementById('finalSub').innerText='Sin finales en 6h • Próximos';
-    finalBox.innerHTML=proximos.map(p=>`<div class="apple-row"><span class="apple-badge" style="background:#eee">${p.liga.toUpperCase()}</span><img src="${p.homeLogo}"><span class="team">${p.home}</span><span class="apple-score" style="background:#f0f0f0;color:#000">VS</span><img src="${p.awayLogo}"><span class="team">${p.away}</span><span class="apple-badge">PRÓXIMO</span></div>`).join('') || '<div class="apple-row">Sin partidos hoy</div>';
+    finalBox.innerHTML=proximos.map(p=>`<div class="apple-row"><span class="apple-badge" style="background:#eee">${p.liga.toUpperCase()}</span><img src="${p.homeLogo}"><span class="team">${p.homeAbbr}</span><span class="apple-score" style="background:#f0f0f0;color:#000">VS</span><img src="${p.awayLogo}"><span class="team">${p.awayAbbr}</span><span class="apple-badge">PRÓXIMO</span></div>`).join('') || '<div class="apple-row">Sin partidos hoy</div>';
   }
-  document.getElementById('nextList').innerHTML=proximos.map(p=>`<div class="apple-row"><span class="apple-badge" style="background:#eee">${p.liga.toUpperCase()}</span><img src="${p.homeLogo}"><span class="team">${p.home} - ${p.away}</span><img src="${p.awayLogo}"><span class="apple-badge">${p.clock}</span></div>`).join('') || '<div class="apple-row">Sin próximos hoy</div>';
+  document.getElementById('nextList').innerHTML=proximos.map(p=>`<div class="apple-row"><span class="apple-badge" style="background:#eee">${p.liga.toUpperCase()}</span><img src="${p.homeLogo}"><span class="team">${p.homeAbbr} - ${p.awayAbbr}</span><img src="${p.awayLogo}"><span class="apple-badge">${p.clock}</span></div>`).join('') || '<div class="apple-row">Sin próximos hoy</div>';
   document.getElementById('nextSub').innerText=`Primero ${LIGAS[ligaDelDia]}, luego el resto`;
   const liveCount=todos.filter(x=>x.isLive).length;
   document.getElementById('appleLiveBadge').innerText=liveCount>0?`● EN VIVO (${liveCount})`:'● HOY';
 }
-// ===== NOTICIAS: SOLO FUENTES REALES, SI NO HAY NO SE PUBLICA =====
-function limpiarTexto(t){
-  if(!t) return '';
-  let d=document.createElement('div'); d.innerHTML=t; return d.textContent.trim().replace(/\s+/g,' ').slice(0,220);
-}
-function tiempoHace(fecha){
+// POSICIÓN EN LA TABLA - intenta con standings 26/27, si no hay, no inventa
+let cacheTabla={};
+async function posicionEnTabla(ligaCode,teamId){
+  if(cacheTabla[ligaCode]) return cacheTabla[ligaCode][teamId];
   try{
-    let diff=(Date.now()-new Date(fecha))/1000/60;
-    if(diff<60) return `Hace ${Math.max(1,Math.round(diff))} min`;
-    if(diff<1440) return `Hace ${Math.round(diff/60)} h`;
-    return new Date(fecha).toLocaleDateString('es-ES',{day:'numeric',month:'long'});
-  }catch(e){ return ''; }
+    let entries=null;
+    for(let url of [`https://site.api.espn.com/apis/site/v2/sports/soccer/${ligaCode}/standings?season=2026`,`https://site.api.espn.com/apis/site/v2/sports/soccer/${ligaCode}/standings`]){
+      const r=await fetch(url); const d=await r.json();
+      if(d.children && d.children[0] && d.children[0].standings && d.children[0].standings.entries){ entries=d.children[0].standings.entries; break; }
+      if(d.children){ for(let ch of d.children){ if(ch.standings && ch.standings.entries){ entries=ch.standings.entries; break; } } if(entries) break; }
+    }
+    if(!entries) return null;
+    let mapa={};
+    entries.forEach((e,i)=>{
+      let id=String(e.team.id);
+      let pts=''; let pj='';
+      (e.stats||[]).forEach(s=>{ if(s.name==='points') pts=s.displayValue; if(s.name==='gamesPlayed') pj=s.displayValue; });
+      mapa[id]={pos:i+1,pts,pj};
+    });
+    cacheTabla[ligaCode]=mapa;
+    return mapa[String(teamId)]||null;
+  }catch(e){ return null; }
 }
+async function cargarCronicas(todos){
+  const ahora=new Date();
+  let finales=todos.filter(x=>{
+    if(x.state!=='post') return false;
+    let diff=(ahora-new Date(x.date))/1000/60/60;
+    return diff>=0 && diff<=6;
+  });
+  // Orden: Premier + español primero, Champions / internacional después, resto abajo
+  finales.sort((a,b)=>prioridadCronica(a)-prioridadCronica(b));
+  finales=finales.slice(0,4);
+  const box=document.getElementById('cronicasBox');
+  if(!finales.length){
+    box.innerHTML='<div class="cronica-head"><h3>Crónica Goalzone</h3><span>SIN FINALES EN 6H</span></div><p style="font-family:Georgia,serif;color:#555;padding:12px 0">Cuando termine un partido, aquí sale sola su crónica con titular, resumen y posición en la tabla.</p>';
+    return;
+  }
+  let html='<div class="cronica-head"><h3>Crónica Goalzone</h3><span>CRÓNICA AUTOMÁTICA • FINAL</span></div>';
+  for(let p of finales){
+    let ganador=null, perdedor=null;
+    if(p.homeScore>p.awayScore){ ganador=p.home; perdedor=p.away; }
+    else if(p.awayScore>p.homeScore){ ganador=p.away; perdedor=p.home; }
+    let titular='';
+    let texto='';
+    if(ganador){
+      titular=`${ganador} se impone ${p.score} a ${perdedor} en ${p.liga}`;
+      texto=`El ${p.home} recibió al ${p.away} en un partido de ${p.liga} que terminó ${p.score}. ${ganador} fue superior en los momentos clave y se llevó los tres puntos ante ${perdedor}.`;
+    } else {
+      titular=`${p.home} y ${p.away} empatan ${p.score} en ${p.liga}`;
+      texto=`Reparto de puntos en ${p.liga}. El ${p.home} y el ${p.away} firmaron un ${p.score} en un partido igualado en el que ninguno logró imponer su juego para llevarse la victoria.`;
+    }
+    if(p.goleadores && p.goleadores.length){
+      texto+=` Goles: ${p.goleadores.join(', ')}.`;
+    } else {
+      texto+=` El marcador quedó en ${p.score} al final de los 90 minutos.`;
+    }
+    // Posición en la tabla - solo si es real, si no, no se inventa
+    let posHome=await posicionEnTabla(p.ligaCode,p.homeId);
+    let posAway=await posicionEnTabla(p.ligaCode,p.awayId);
+    let posHtml='';
+    if(posHome) posHtml+=`<span>${p.homeAbbr}: <b>${posHome.pos}º</b> con ${posHome.pts} pts</span>`;
+    if(posAway) posHtml+=`<span>${p.awayAbbr}: <b>${posAway.pos}º</b> con ${posAway.pts} pts</span>`;
+    if(posHome || posAway){
+      texto+=` Con este resultado, el ${p.home} queda en la posición ${posHome?posHome.pos+'º':''} y el ${p.away} en la ${posAway?posAway.pos+'º':''} de ${p.liga}.`;
+    }
+    let etiqueta=p.liga==='Champions'?'COMPETICIÓN INTERNACIONAL • CHAMPIONS':(p.liga==='Premier'?'PREMIER • INGLATERRA':(p.liga==='LaLiga'?'FÚTBOL ESPAÑOL • LALIGA':p.liga.toUpperCase()+' • INTERNACIONAL'));
+    html+=`<div class="cronica"><div class="cronica-score"><small>${etiqueta}</small><b>${p.score}</b><small>FINAL</small></div><div><div class="news-meta"><b>G</b> GOALZONE • CRÓNICA PROPIA</div><h4>${titular}</h4><p>${texto}</p><div class="pos"><span>${p.liga}</span>${posHtml}</div></div></div>`;
+  }
+  box.innerHTML=html;
+}
+function limpiarTexto(t){ if(!t) return ''; let d=document.createElement('div'); d.innerHTML=t; return d.textContent.trim().replace(/\s+/g,' ').slice(0,220); }
+function tiempoHace(fecha){ try{ let diff=(Date.now()-new Date(fecha))/1000/60; if(diff<60) return `Hace ${Math.max(1,Math.round(diff))} min`; if(diff<1440) return `Hace ${Math.round(diff/60)} h`; return new Date(fecha).toLocaleDateString('es-ES',{day:'numeric',month:'long'}); }catch(e){ return ''; } }
 async function cargarNoticias(){
   let noticias=[];
-  // Fuentes reales ESPN por competición
   for(let code of Object.keys(LIGAS)){
     try{
       const r=await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${code}/news`);
       const d=await r.json();
       let arts=d.articles||[];
       arts.forEach(a=>{
-        // VERIFICACIÓN: si no tiene titular real + enlace real + fecha, NO se publica
         let titulo=(a.headline||'').trim();
-        let enlace=(a.links && a.links.web && a.links.web.href) || a.links?.web?.href || '';
+        let enlace=(a.links && a.links.web && a.links.web.href) || '';
         let fecha=a.published||a.lastModified||'';
         if(!titulo || titulo.length<15) return;
         if(!enlace || !enlace.startsWith('http')) return;
         if(!fecha) return;
-        let img='';
-        if(a.images && a.images[0]) img=a.images[0].url||'';
         let desc=limpiarTexto(a.description||'');
-        // No duplicados
         if(noticias.some(n=>n.titulo===titulo)) return;
-        noticias.push({titulo, enlace, fecha, img, desc, fuente:'ESPN • '+LIGAS[code], autor:(a.byline||'ESPN').replace('By ','')});
+        noticias.push({titulo, enlace, fecha, desc, fuente:'ESPN • '+LIGAS[code], autor:(a.byline||'ESPN').replace('By ','')});
       });
     }catch(e){}
   }
-  // Ordenar: más reciente primero, y la liga del día primero
   noticias.sort((a,b)=>{
     let pa=a.fuente.includes(LIGAS[ligaDelDia])?0:1;
     let pb=b.fuente.includes(LIGAS[ligaDelDia])?0:1;
@@ -474,29 +552,24 @@ async function cargarNoticias(){
   noticias=noticias.slice(0,6);
   const box=document.getElementById('newsContent');
   if(!noticias.length){
-    // SI NO HAY NOTICIA VERIFICADA, NO SE PUBLICA NADA FALSO
-    box.innerHTML='<p style="color:#666;font-family:Georgia,serif">Sin noticias verificadas en este momento. Vuelve en unos minutos, solo publicamos titulares con fuente real.</p>';
-    document.getElementById('newsVerified').innerText='0 titulares publicados • Solo fuentes reales verificadas.';
+    box.innerHTML='<p style="color:#666;font-family:Georgia,serif">Sin noticias verificadas en este momento. Solo publicamos titulares con fuente real.</p>';
+    document.getElementById('newsVerified').innerText='0 titulares externos • Solo fuentes reales verificadas.';
     return;
   }
   let main=noticias[0];
   let side=noticias[1];
   let resto=noticias.slice(2);
   let html='<div class="news-grid">';
-  html+=`<div class="news-main"><a href="${main.enlace}" target="_blank" rel="noopener">${main.img?`<img src="${main.img}" alt="">`:''}<div class="news-meta"><b>E</b> ${main.fuente} • ${tiempoHace(main.fecha)}</div><h3>${main.titulo}</h3>${main.desc?`<p>${main.desc}</p>`:''}<div class="news-meta">${main.autor} | Leer en la fuente →</div></a></div>`;
-  if(side){
-    html+=`<div class="news-side"><a href="${side.enlace}" target="_blank" rel="noopener">${side.img?`<img src="${side.img}" alt="">`:''}<div class="news-meta"><b>E</b> ${side.fuente} • ${tiempoHace(side.fecha)}</div><h3>${side.titulo}</h3>${side.desc?`<p>${side.desc}</p>`:''}<div class="news-meta">${side.autor} | Leer en la fuente →</div></a></div>`;
-  }
+  html+=`<div class="news-main"><a href="${main.enlace}" target="_blank" rel="noopener"><div class="news-meta"><b>E</b> ${main.fuente} • ${tiempoHace(main.fecha)}</div><h3>${main.titulo}</h3>${main.desc?`<p>${main.desc}</p>`:''}<div class="news-meta">${main.autor} | Leer en la fuente →</div></a></div>`;
+  if(side){ html+=`<div class="news-side"><a href="${side.enlace}" target="_blank" rel="noopener"><div class="news-meta"><b>E</b> ${side.fuente} • ${tiempoHace(side.fecha)}</div><h3>${side.titulo}</h3>${side.desc?`<p>${side.desc}</p>`:''}<div class="news-meta">${side.autor} | Leer en la fuente →</div></a></div>`; }
   html+='</div>';
   if(resto.length){
     html+='<div class="news-list">';
-    resto.forEach(n=>{
-      html+=`<div class="news-item"><a href="${n.enlace}" target="_blank" rel="noopener"><div class="news-meta"><b>E</b> ${n.fuente} • ${tiempoHace(n.fecha)}</div><h4>${n.titulo}</h4>${n.desc?`<p>${n.desc}</p>`:''}<div class="news-meta">${n.autor} | Leer →</div></a></div>`;
-    });
+    resto.forEach(n=>{ html+=`<div class="news-item"><a href="${n.enlace}" target="_blank" rel="noopener"><div class="news-meta"><b>E</b> ${n.fuente} • ${tiempoHace(n.fecha)}</div><h4>${n.titulo}</h4>${n.desc?`<p>${n.desc}</p>`:''}<div class="news-meta">${n.autor} | Leer →</div></a></div>`; });
     html+='</div>';
   }
   box.innerHTML=html;
-  document.getElementById('newsVerified').innerText=`${noticias.length} titulares verificados • Fuente: ESPN • Cada titular abre su fuente original. Nada inventado.`;
+  document.getElementById('newsVerified').innerText=`${noticias.length} titulares verificados • Fuente: ESPN • Cada titular abre su fuente original. Crónicas de abajo son propias de Goalzone.`;
 }
 cargarLive();
 cargarNoticias();
