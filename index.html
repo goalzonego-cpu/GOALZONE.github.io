@@ -20,10 +20,16 @@ nav{background:#fff;position:sticky;top:0;z-index:10;border-bottom:1px solid #ee
 .mobile-lupa-btn svg{width:21px;height:21px;color:#000}
 .hamburger{padding:18px 12px 18px 8px;cursor:pointer;display:flex;flex-direction:column;gap:4px;flex-shrink:0}
 .hamburger span{width:22px;height:2px;background:#000;border-radius:2px;display:block}
-/* IDIOMAS */
-.lang-bar{display:flex;gap:6px;align-items:center;flex-shrink:0}
-.lang-bar button{border:1px solid #ddd;background:#fff;color:#000;font-weight:900;font-size:11px;padding:8px 10px;border-radius:100px;cursor:pointer}
-.lang-bar button.active{background:#000;color:#fff;border-color:#000}
+/* IDIOMA AL LADO DE LA LUPA - COMO EN LA FOTO */
+.lang-dropdown{position:relative;flex-shrink:0;margin-left:auto}
+.lang-current{background:transparent;border:none;cursor:pointer;font-family:'Inter',Arial,sans-serif;font-size:13px;font-weight:600;color:#333;letter-spacing:.3px;display:flex;align-items:center;gap:6px;padding:10px 4px;white-space:nowrap}
+.lang-current span{font-size:11px;color:#666}
+.lang-menu{position:absolute;top:100%;right:0;background:#fff;border:1px solid #eee;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.15);min-width:170px;overflow:hidden;display:none;z-index:100}
+.lang-menu.open{display:block}
+.lang-menu button{display:block;width:100%;text-align:left;background:#fff;border:none;border-bottom:1px solid #f0f0f0;padding:13px 16px;font-family:'Inter',Arial,sans-serif;font-size:13px;font-weight:600;color:#111;cursor:pointer}
+.lang-menu button:last-child{border-bottom:none}
+.lang-menu button:hover{background:#f8f8f8}
+.lang-menu button.active{background:#000;color:#fff}
 .hero-wrap{max-width:1100px;margin:0 auto 28px;padding:0 24px}
 .hero{position:relative;width:100%;height:380px;border-radius:18px;overflow:hidden;background:#111;border:1px solid #1a1a1a}
 .hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1200') center/cover;animation:heroMove 20s ease-in-out infinite alternate}
@@ -131,7 +137,7 @@ footer{background:#000;color:#666;text-align:center;padding:40px 20px;border-top
 .popular-box h3{color:#000;font-size:22px;font-weight:900;letter-spacing:-.5px;margin-bottom:14px}
 .popular-box a{display:block;color:#000;text-decoration:none;font-size:15px;font-weight:700;padding:12px 4px;border-bottom:1px solid rgba(0,0,0,.06)}
 .popular-box a:last-child{border-bottom:none}
-@media(max-width:1366px){#equiposWrap{display:none!important}.lang-bar{display:none}}
+@media(max-width:1366px){#equiposWrap{display:none!important}}
 @media(max-width:700px){
 .hero-wrap,.live-ticker-wrap,.apple-zone,.news-zone{padding:0 14px}
 .hero{height:190px}
@@ -148,6 +154,7 @@ footer{background:#000;color:#666;text-align:center;padding:40px 20px;border-top
 .nav-content{gap:14px;padding:0 10px}
 .nav-logo-left img{height:42px}
 #btn-todas,.nav-item-wrap{display:none!important}
+.lang-current{font-size:12px;padding:10px 2px}
 }
 </style>
 </head>
@@ -230,12 +237,16 @@ footer{background:#000;color:#666;text-align:center;padding:40px 20px;border-top
   </select>
 </div>
 </div>
-<div class="lang-bar" id="langBar">
-  <button data-lang="es" class="active">ES</button>
-  <button data-lang="ca">CAT</button>
-  <button data-lang="en">EN</button>
-  <button data-lang="fr">FR</button>
-  <button data-lang="de">DE</button>
+<!-- IDIOMA AL LADO DE LA LUPA, COMO EN LA FOTO -->
+<div class="lang-dropdown" id="langDropdown">
+  <button class="lang-current" id="langCurrent" onclick="document.getElementById('langMenu').classList.toggle('open')"><span id="langCurrentLabel">ESPAÑOL</span><span>∨</span></button>
+  <div class="lang-menu" id="langMenu">
+    <button data-lang="es" onclick="cambiarIdioma('es')">Español</button>
+    <button data-lang="ca" onclick="cambiarIdioma('ca')">Català</button>
+    <button data-lang="en" onclick="cambiarIdioma('en')">English</button>
+    <button data-lang="fr" onclick="cambiarIdioma('fr')">Français</button>
+    <button data-lang="de" onclick="cambiarIdioma('de')">Deutsch</button>
+  </div>
 </div>
 <button class="mobile-lupa-btn" id="mobileLupaBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6"/><path d="m21 21-4.3-4.3"/></svg></button>
 <div class="hamburger" onclick="openMenu()"><span></span><span></span><span></span></div>
@@ -287,13 +298,6 @@ footer{background:#000;color:#666;text-align:center;padding:40px 20px;border-top
 <a href="#redes" onclick="closeMenu()">REDES <small>Sociales</small></a>
 <a href="acerca.html">ACERCA DE NOSOTROS <small>Quiénes somos</small></a>
 <a href="contacto.html">CONTACTO <small>Goalzone.go@gmail.com</small></a>
-<div style="margin-top:18px"><b>IDIOMA / LANGUAGE</b><div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap">
-  <button onclick="cambiarIdioma('es')" style="padding:10px 14px;border-radius:100px;border:1px solid #ddd;background:#fff;font-weight:900">ES</button>
-  <button onclick="cambiarIdioma('ca')" style="padding:10px 14px;border-radius:100px;border:1px solid #ddd;background:#fff;font-weight:900">CAT</button>
-  <button onclick="cambiarIdioma('en')" style="padding:10px 14px;border-radius:100px;border:1px solid #ddd;background:#fff;font-weight:900">EN</button>
-  <button onclick="cambiarIdioma('fr')" style="padding:10px 14px;border-radius:100px;border:1px solid #ddd;background:#fff;font-weight:900">FR</button>
-  <button onclick="cambiarIdioma('de')" style="padding:10px 14px;border-radius:100px;border:1px solid #ddd;background:#fff;font-weight:900">DE</button>
-</div></div>
 </div>
 
 <div class="live-ticker-wrap">
@@ -388,16 +392,18 @@ let idx2=0;let aboutImgs=document.querySelectorAll('#carouselAbout img');let abo
 setInterval(()=>{aboutImgs[idx2].classList.remove('active');aboutDots[idx2].classList.remove('active');idx2=(idx2+1)%aboutImgs.length;aboutImgs[idx2].classList.add('active');aboutDots[idx2].classList.add('active')},3000);
 // ===== IDIOMAS - TODO AUTOMÁTICO POR COMPETICIÓN =====
 const IDIOMAS={
-  es:{label:"Actualidad", newsletter:"NEWSLETTER DIARIA", proximos:"Próximos partidos", marcador:"Resultados y próximos partidos", espnLang:"es", prioridad:["LaLiga","Champions","Premier","Serie A","Bundes","Ligue 1"], locale:"es-ES"},
-  ca:{label:"Actualitat", newsletter:"NEWSLETTER DIÀRIA", proximos:"Propers partits", marcador:"Resultats i propers partits", espnLang:"ca", prioridad:["LaLiga","Champions","Premier","Serie A","Bundes","Ligue 1"], locale:"ca-ES", catalan:true},
-  en:{label:"News", newsletter:"DAILY NEWSLETTER", proximos:"Upcoming matches", marcador:"Results & upcoming matches", espnLang:"en", prioridad:["Premier","Champions","LaLiga","Serie A","Bundes","Ligue 1"], locale:"en-GB"},
-  fr:{label:"Actualité", newsletter:"NEWSLETTER QUOTIDIENNE", proximos:"Prochains matchs", marcador:"Résultats & prochains matchs", espnLang:"fr", prioridad:["Ligue 1","Champions","LaLiga","Premier","Serie A","Bundes"], locale:"fr-FR"},
-  de:{label:"Aktuell", newsletter:"TÄGLICHER NEWSLETTER", proximos:"Nächste Spiele", marcador:"Ergebnisse & nächste Spiele", espnLang:"de", prioridad:["Bundes","Champions","LaLiga","Premier","Serie A","Ligue 1"], locale:"de-DE"},
+  es:{nombre:"ESPAÑOL", label:"Actualidad", newsletter:"NEWSLETTER DIARIA", proximos:"Próximos partidos", marcador:"Resultados y próximos partidos", prioridad:["LaLiga","Champions","Premier","Serie A","Bundes","Ligue 1"], locale:"es-ES"},
+  ca:{nombre:"CATALÀ", label:"Actualitat", newsletter:"NEWSLETTER DIÀRIA", proximos:"Propers partits", marcador:"Resultats i propers partits", prioridad:["LaLiga","Champions","Premier","Serie A","Bundes","Ligue 1"], locale:"ca-ES", catalan:true},
+  en:{nombre:"ENGLISH", label:"News", newsletter:"DAILY NEWSLETTER", proximos:"Upcoming matches", marcador:"Results & upcoming matches", prioridad:["Premier","Champions","LaLiga","Serie A","Bundes","Ligue 1"], locale:"en-GB"},
+  fr:{nombre:"FRANÇAIS", label:"Actualité", newsletter:"NEWSLETTER QUOTIDIENNE", proximos:"Prochains matchs", marcador:"Résultats & prochains matchs", prioridad:["Ligue 1","Champions","LaLiga","Premier","Serie A","Bundes"], locale:"fr-FR"},
+  de:{nombre:"DEUTSCH", label:"Aktuell", newsletter:"TÄGLICHER NEWSLETTER", proximos:"Nächste Spiele", marcador:"Ergebnisse & nächste Spiele", prioridad:["Bundes","Champions","LaLiga","Premier","Serie A","Ligue 1"], locale:"de-DE"},
 };
 let idioma=localStorage.getItem('goalzone_lang')||'es';
 function cambiarIdioma(l){
   idioma=l; localStorage.setItem('goalzone_lang',l);
-  document.querySelectorAll('#langBar button').forEach(b=>b.classList.toggle('active',b.dataset.lang===l));
+  document.getElementById('langMenu').classList.remove('open');
+  document.getElementById('langCurrentLabel').innerText=IDIOMAS[l].nombre;
+  document.querySelectorAll('#langMenu button').forEach(b=>b.classList.toggle('active',b.dataset.lang===l));
   let cfg=IDIOMAS[l];
   document.getElementById('tituloActualidad').innerText=cfg.label;
   document.getElementById('tagNewsletter').innerText=cfg.newsletter;
@@ -406,7 +412,10 @@ function cambiarIdioma(l){
   document.documentElement.lang=l;
   ponerFecha(); cargarNoticias(); cargarDerbisUltimos();
 }
-document.querySelectorAll('#langBar button').forEach(b=>b.addEventListener('click',()=>cambiarIdioma(b.dataset.lang)));
+document.addEventListener('click',(e)=>{
+  let dd=document.getElementById('langDropdown');
+  if(dd && !dd.contains(e.target)) document.getElementById('langMenu').classList.remove('open');
+});
 function ponerFecha(){
   let hoy=new Date();
   let loc=(IDIOMAS[idioma]&&IDIOMAS[idioma].locale)||'es-ES';
@@ -424,7 +433,6 @@ function prioridadLiga(ligaNombre){
 }
 function ordenarPorDia(arr){ return [...arr].sort((a,b)=>prioridadLiga(a.liga)-prioridadLiga(b.liga)); }
 function paginaDe(ligaNombre){ return PAGINAS_LIGA[ligaNombre]||'#'; }
-// ===== CLÁSICOS Y DERBIS - SE ANUNCIAN SOLOS =====
 const DERBIS=[
   {nombre:"EL CLÁSICO", equipos:["RMA","BAR"], liga:"LaLiga"},
   {nombre:"DERBI MADRILEÑO", equipos:["RMA","ATM"], liga:"LaLiga"},
@@ -529,6 +537,20 @@ function limpiarTexto(t){
   if(!t) return '';
   let d=document.createElement('div'); d.innerHTML=t; return d.textContent.trim().replace(/\s+/g,' ').slice(0,220);
 }
+// ===== TRADUCCIÓN: ESPN DA TODO EN INGLÉS, AQUÍ SE PASA AL IDIOMA ELEGIDO =====
+let cacheTraduccion={};
+async function traducirTexto(texto, destino){
+  if(!texto || destino==='en') return texto;
+  let clave=destino+':'+texto;
+  if(cacheTraduccion[clave]) return cacheTraduccion[clave];
+  try{
+    const r=await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(texto)}&langpair=en|${destino}`);
+    const d=await r.json();
+    let t=d?.responseData?.translatedText||texto;
+    cacheTraduccion[clave]=t;
+    return t;
+  }catch(e){ return texto; }
+}
 function tiempoHace(fecha){
   try{
     let diff=(Date.now()-new Date(fecha))/1000/60;
@@ -542,8 +564,7 @@ async function cargarNoticias(){
   let cfg=IDIOMAS[idioma];
   for(let code of Object.keys(LIGAS)){
     try{
-      let r=await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${code}/news?lang=${cfg.espnLang}`);
-      if(!r.ok) r=await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${code}/news`);
+      const r=await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${code}/news`);
       const d=await r.json();
       let arts=d.articles||[];
       arts.forEach(a=>{
@@ -557,7 +578,7 @@ async function cargarNoticias(){
         if(a.images && a.images[0]) img=a.images[0].url||'';
         let desc=limpiarTexto(a.description||'');
         if(noticias.some(n=>n.titulo===titulo)) return;
-        noticias.push({titulo, enlace, fecha, img, desc, fuente:'ESPN • '+LIGAS[code], autor:(a.byline||'ESPN').replace('By ','')});
+        noticias.push({titulo, tituloOriginal:titulo, enlace, fecha, img, desc, descOriginal:desc, fuente:'ESPN • '+LIGAS[code], autor:(a.byline||'ESPN').replace('By ','')});
       });
     }catch(e){}
   }
@@ -573,6 +594,12 @@ async function cargarNoticias(){
     return new Date(b.fecha)-new Date(a.fecha);
   });
   noticias=noticias.slice(0,6);
+  if(idioma!=='en'){
+    for(let n of noticias){
+      n.titulo=await traducirTexto(n.tituloOriginal, idioma);
+      if(n.desc) n.desc=await traducirTexto(n.descOriginal, idioma);
+    }
+  }
   const box=document.getElementById('newsContent');
   if(!noticias.length){
     box.innerHTML='<p style="color:#666;font-family:Georgia,serif">Sin noticias verificadas en este momento. Vuelve en unos minutos, solo publicamos titulares con fuente real.</p>';
@@ -597,7 +624,7 @@ async function cargarNoticias(){
     html+='</div>';
   }
   box.innerHTML=html;
-  document.getElementById('newsVerified').innerText=`${noticias.length} titulares verificados • Fuente: ESPN • Idioma: ${idioma.toUpperCase()} • Prioridad: ${cfg.prioridad[0]} • Cada titular abre su fuente original.`;
+  document.getElementById('newsVerified').innerText=`${noticias.length} titulares • Fuente: ESPN • Traducido a ${IDIOMAS[idioma].nombre} • Prioridad: ${cfg.prioridad[0]}`;
 }
 cambiarIdioma(idioma);
 cargarLive();
