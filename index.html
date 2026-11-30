@@ -82,8 +82,8 @@ footer{background:#000;color:#666;text-align:center;padding:40px 20px;border-top
 .popular-box h3{color:#000;font-size:22px;font-weight:900;letter-spacing:-.5px;margin-bottom:14px}
 .popular-box a{display:block;color:#000;text-decoration:none;font-size:15px;font-weight:700;padding:12px 4px;border-bottom:1px solid rgba(0,0,0,.06)}
 .popular-box a:last-child{border-bottom:none}
-/* IPAD: quitamos solo EQUIPOS, dejamos ULTIMAS y COMPETICIONES */
-@media(min-width:701px) and (max-width:1024px){
+/* IPAD Y TABLET: quitamos solo EQUIPOS */
+@media(max-width:1366px){
 #equiposWrap{display:none!important}
 }
 @media(max-width:700px){
@@ -204,8 +204,6 @@ footer{background:#000;color:#666;text-align:center;padding:40px 20px;border-top
 <div id="sideMenu">
 <h2>MENÚ <span onclick="closeMenu()" style="cursor:pointer">✕</span></h2>
 <a onclick="filtrar('todas')">ÚLTIMAS <small>Todo</small></a>
-
-<!-- LIGAS SOLO LIGAS NACIONALES -->
 <div class="menu-parent" id="ligasParent" onclick="toggleMenu('ligas')">LIGAS EUROPEAS <span>+</span></div>
 <div class="menu-sub" id="ligasSub">
   <a href="laliga.html">LALIGA <small>EA Sports</small></a>
@@ -214,8 +212,6 @@ footer{background:#000;color:#666;text-align:center;padding:40px 20px;border-top
   <a href="seriea.html">SERIE A <small>Italia</small></a>
   <a href="bundesliga.html">BUNDESLIGA <small>Alemania</small></a>
 </div>
-
-<!-- LIGAS AMERICANAS - NUEVO -->
 <div class="menu-parent" id="ligasAmeParent" onclick="toggleMenu('ligasAme')">LIGAS AMERICANAS <span>+</span></div>
 <div class="menu-sub" id="ligasAmeSub">
   <a href="mls.html">MLS <small>Estados Unidos</small></a>
@@ -224,13 +220,10 @@ footer{background:#000;color:#666;text-align:center;padding:40px 20px;border-top
   <a href="libertadores.html">LIBERTADORES <small>Conmebol</small></a>
   <a href="sudamericana.html">SUDAMERICANA <small>Conmebol</small></a>
 </div>
-
-<!-- COMPETICIONES APARTE -->
 <div class="menu-parent" id="compParent" onclick="toggleMenu('comp')">COMPETICIONES <span>+</span></div>
 <div class="menu-sub" id="compSub">
   <a href="champions.html">CHAMPIONS LEAGUE <small>UEFA</small></a>
 </div>
-
 <a href="#redes" onclick="closeMenu()">REDES <small>Sociales</small></a>
 <a href="acerca.html">ACERCA DE NOSOTROS <small>Quiénes somos</small></a>
 <a href="contacto.html">CONTACTO <small>Goalzone.go@gmail.com</small></a>
