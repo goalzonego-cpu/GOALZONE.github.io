@@ -136,9 +136,6 @@ footer{background:#000;color:#666;text-align:center;padding:40px 20px;border-top
 .popular-box h3{color:#000;font-size:22px;font-weight:900;letter-spacing:-.5px;margin-bottom:14px}
 .popular-box a{display:block;color:#000;text-decoration:none;font-size:15px;font-weight:700;padding:12px 4px;border-bottom:1px solid rgba(0,0,0,.06)}
 .popular-box a:last-child{border-bottom:none}
-/* NUEVO: esqueleto mientras carga la primera vez */
-.skeleton{animation:sk 1.2s infinite alternate;background:#eee;border-radius:8px}
-@keyframes sk{from{opacity:.5}to{opacity:1}}
 @media(max-width:1366px){#equiposWrap{display:none!important}}
 @media(max-width:700px){
 .hero-wrap,.live-ticker-wrap,.apple-zone,.news-zone{padding:0 14px}
@@ -348,13 +345,6 @@ footer{background:#000;color:#666;text-align:center;padding:40px 20px;border-top
 </div>
 <footer><p>© 2026 GOALZONE</p><a class="tiktok-btn" href="https://www.tiktok.com/@goalzone_go" target="_blank">Ver en TikTok @goalzone_go</a></footer>
 <script>
-// ===== NUEVO: CACHÉ INSTANTÁNEA =====
-// Guarda lo último que se descargó y lo muestra al instante al entrar
-function guardarCache(clave, datos){ try{ localStorage.setItem(clave, JSON.stringify({t:Date.now(), datos})); }catch(e){} }
-function leerCache(clave, maxMin){ try{ let c=JSON.parse(localStorage.getItem(clave)||'null'); if(!c) return null; if(Date.now()-c.t > maxMin*60*1000) return null; return c.datos; }catch(e){ return null; } }
-// Si no hay caché, muestra esqueleto bonito en vez de "Cargando..."
-function pintarSkeletonNoticias(){ document.getElementById('newsContent').innerHTML = '<div class="news-grid"><div><div class="skeleton" style="height:280px"></div><div class="skeleton" style="height:28px;margin-top:12px"></div><div class="skeleton" style="height:16px;margin-top:8px"></div></div><div><div class="skeleton" style="height:170px"></div><div class="skeleton" style="height:22px;margin-top:12px"></div></div></div>'; }
-
 function openMenu(){document.getElementById('sideMenu').classList.add('show');document.getElementById('overlay').classList.add('show')}
 function closeMenu(){document.getElementById('sideMenu').classList.remove('show');document.getElementById('overlay').classList.remove('show')}
 function filtrar(cat){closeMenu();document.querySelectorAll('.nav-content a').forEach(a=>a.classList.remove('active'));let b=document.getElementById('btn-'+cat); if(b) b.classList.add('active');}
@@ -384,13 +374,7 @@ function cambiarIdioma(l){
   document.getElementById('tituloProximos').innerText=cfg.proximos;
   document.getElementById('subMarcador').innerText=cfg.marcador;
   document.documentElement.lang=l;
-  ponerFecha(); 
-  // NUEVO: al cambiar idioma, primero pinta caché de ese idioma, luego descarga
-  let cacheN = leerCache('gz_news_'+l, 60);
-  if(cacheN) pintarNoticias(cacheN);
-  else pintarSkeletonNoticias();
-  cargarNoticias(true);
-  cargarDerbisUltimos();
+  ponerFecha(); cargarNoticias(); cargarDerbisUltimos();
 }
 document.addEventListener('click',(e)=>{let dd=document.getElementById('langDropdown');if(dd && !dd.contains(e.target)) document.getElementById('langMenu').classList.remove('open');});
 function ponerFecha(){let hoy=new Date();let loc=(IDIOMAS[idioma]&&IDIOMAS[idioma].locale)||'es-ES';let texto=hoy.toLocaleDateString(loc,{weekday:'long',day:'numeric',month:'long',year:'numeric'});document.getElementById('fechaHoy').innerText=texto.charAt(0).toUpperCase()+texto.slice(1);}
@@ -432,23 +416,7 @@ function cargarDerbis(todos){
   html+=encontrados.slice(0,3).map(p=>`<div class="derbi-card"><div><div style="font-size:11px;font-weight:900;color:#E10600">${p.derbi} • ${p.liga}</div><b>${p.home} vs ${p.away}</b><div style="font-size:12px;opacity:.7;margin-top:4px">${new Date(p.date).toLocaleDateString(cfg.locale,{weekday:'long',day:'numeric',month:'long'})}</div></div><a href="${paginaDe(p.liga)}" style="text-decoration:none"><span>${textos[idioma]} ${p.dias} ${diasTxt[idioma]} →</span></a></div>`).join('');
   box.innerHTML=html;
 }
-// NUEVO: pintar marcador desde datos (sea caché o fresco)
-function pintarLive(todos){
-  const enDirecto=todos.find(x=>x.isLive);const ahora=new Date();const finalReciente=todos.find(x=>x.state==='post'&&(ahora-new Date(x.date))/1000/60/60<=6);const proximoHoy=todos.find(x=>x.state==='pre');const ligaHoy=enDirecto||finalReciente||proximoHoy;if(ligaHoy){ligaDelDia=ligaHoy.ligaCode;}
-  const live=todos.filter(x=>x.isLive);const proximos=todos.filter(x=>x.state=='pre').slice(0,12);
-  document.getElementById('live-count').innerText=live.length>0?`● EN DIRECTO (${live.length})`:`● HOY 26/27`;
-  let html="";if(live.length>0){html+=ordenarPorDia(live).map(p=>`<span class="live-item"><span class="dot"></span><img src="${p.homeLogo}">${p.home} <b>${p.score}</b> <img src="${p.awayLogo}">${p.away} <span style="color:#E10600;font-weight:900;font-size:11px">${p.clock}</span></span>`).join('<span class="sep">|</span>');if(proximos.length)html+='<span class="sep">|</span><span style="color:#444;font-size:10px;font-weight:800">PRÓXIMOS</span><span class="sep">|</span>';}
-  html+=ordenarPorDia(proximos).map(p=>`<span class="live-item next"><img src="${p.homeLogo}">${p.home} <b>${p.home} - ${p.away}</b> <img src="${p.awayLogo}">${p.away} <span style="font-size:10px;color:#555">${p.clock}</span></span>`).join('<span class="sep">|</span>');
-  document.getElementById('live-scroll').innerHTML=html||'<span style="color:#666;font-size:12px">Sin partidos hoy</span>';
-  cargarApple(todos);cargarDerbis(todos);
-}
-async function cargarLive(soloFondo=false){
-  // 1. Si hay caché, pinta al instante
-  if(!soloFondo){
-    let cacheLive = leerCache('gz_live', 10);
-    if(cacheLive && cacheLive.length) pintarLive(cacheLive);
-  }
-  // 2. Descarga en segundo plano y guarda
+async function cargarLive(){
   let todos=[];
   for(let code in LIGAS){
     try{
@@ -457,7 +425,13 @@ async function cargarLive(soloFondo=false){
       d.events.forEach(ev=>{const comp=ev.competitions[0];const home=comp.competitors.find(c=>c.homeAway=='home');const away=comp.competitors.find(c=>c.homeAway=='away');todos.push({liga:LIGAS[code],ligaCode:code,home:home.team.abbreviation,away:away.team.abbreviation,homeLogo:home.team.logo,awayLogo:away.team.logo,score:`${home.score} - ${away.score}`,clock:comp.status.displayClock||comp.status.type.shortDetail,state:comp.status.type.state,isLive:comp.status.type.state=='in',date:ev.date});});
     }catch(e){}
   }
-  if(todos.length){ guardarCache('gz_live', todos); pintarLive(todos); }
+  const enDirecto=todos.find(x=>x.isLive);const ahora=new Date();const finalReciente=todos.find(x=>x.state==='post'&&(ahora-new Date(x.date))/1000/60/60<=6);const proximoHoy=todos.find(x=>x.state==='pre');const ligaHoy=enDirecto||finalReciente||proximoHoy;if(ligaHoy){ligaDelDia=ligaHoy.ligaCode;}
+  const live=todos.filter(x=>x.isLive);const proximos=todos.filter(x=>x.state=='pre').slice(0,12);
+  document.getElementById('live-count').innerText=live.length>0?`● EN DIRECTO (${live.length})`:`● HOY 26/27`;
+  let html="";if(live.length>0){html+=ordenarPorDia(live).map(p=>`<span class="live-item"><span class="dot"></span><img src="${p.homeLogo}">${p.home} <b>${p.score}</b> <img src="${p.awayLogo}">${p.away} <span style="color:#E10600;font-weight:900;font-size:11px">${p.clock}</span></span>`).join('<span class="sep">|</span>');if(proximos.length)html+='<span class="sep">|</span><span style="color:#444;font-size:10px;font-weight:800">PRÓXIMOS</span><span class="sep">|</span>';}
+  html+=ordenarPorDia(proximos).map(p=>`<span class="live-item next"><img src="${p.homeLogo}">${p.home} <b>${p.home} - ${p.away}</b> <img src="${p.awayLogo}">${p.away} <span style="font-size:10px;color:#555">${p.clock}</span></span>`).join('<span class="sep">|</span>');
+  document.getElementById('live-scroll').innerHTML=html||'<span style="color:#666;font-size:12px">Sin partidos hoy</span>';
+  cargarApple(todos);cargarDerbis(todos);
 }
 function cargarApple(todos){
   const ahora=new Date();
@@ -470,6 +444,7 @@ function cargarApple(todos){
   document.getElementById('nextSub').innerText='Pulsa → para ir a su competición';
   const liveCount=todos.filter(x=>x.isLive).length;document.getElementById('appleLiveBadge').innerText=liveCount>0?`● EN VIVO (${liveCount})`:'● HOY';
 }
+// ===== LEGAL: SOLO TITULAR + 1 FRASE CORTA MAX 140 CARACTERES + FUENTE + ENLACE =====
 function limpiarTextoLegal(t){
   if(!t) return '';
   let d=document.createElement('div'); d.innerHTML=t;
@@ -492,29 +467,7 @@ async function traducirTexto(texto, destino){
   }catch(e){ return texto; }
 }
 function tiempoHace(fecha){try{let diff=(Date.now()-new Date(fecha))/1000/60;if(diff<60)return `Hace ${Math.max(1,Math.round(diff))} min`;if(diff<1440)return `Hace ${Math.round(diff/60)} h`;return new Date(fecha).toLocaleDateString('es-ES',{day:'numeric',month:'long'});}catch(e){return '';}}
-// NUEVO: pintar noticias desde datos (sea caché o fresco) - sin volver a traducir
-function pintarNoticias(noticias){
-  const box=document.getElementById('newsContent');
-  if(!noticias.length){box.innerHTML='<p style="color:#666;font-family:Georgia,serif">Sin noticias verificadas.</p>';return;}
-  let main=noticias[0];let side=noticias[1];let resto=noticias.slice(2);
-  let leer={es:"Leer en la fuente →",ca:"Llegir a la font →",en:"Read at source →",fr:"Lire à la source →",de:"Quelle lesen →"}[idioma];
-  let traducido={es:"Traducción automática de GOALZONE",ca:"Traducció automàtica de GOALZONE",en:"Automatic translation by GOALZONE",fr:"Traduction automatique par GOALZONE",de:"Automatische Übersetzung von GOALZONE"}[idioma];
-  let html='<div class="news-grid">';
-  html+=`<div class="news-main"><a href="${main.enlace}" target="_blank" rel="noopener">${main.img?`<img src="${main.img}" alt="">`:''}<div class="news-meta"><b>E</b> ${main.fuente} • ${tiempoHace(main.fecha)}</div><h3>${main.titulo}</h3>${main.desc?`<p>${main.desc}</p>`:''}<div class="news-meta">${main.autor} | ${leer}</div></a></div>`;
-  if(side){html+=`<div class="news-side"><a href="${side.enlace}" target="_blank" rel="noopener">${side.img?`<img src="${side.img}" alt="">`:''}<div class="news-meta"><b>E</b> ${side.fuente} • ${tiempoHace(side.fecha)}</div><h3>${side.titulo}</h3>${side.desc?`<p>${side.desc}</p>`:''}<div class="news-meta">${side.autor} | ${leer}</div></a></div>`;}
-  html+='</div>';
-  if(resto.length){html+='<div class="news-list">';resto.forEach(n=>{html+=`<div class="news-item"><a href="${n.enlace}" target="_blank" rel="noopener"><div class="news-meta"><b>E</b> ${n.fuente} • ${tiempoHace(n.fecha)}</div><h4>${n.titulo}</h4>${n.desc?`<p>${n.desc}</p>`:''}<div class="news-meta">${n.autor} | ${leer}</div></a></div>`;});html+='</div>';}
-  box.innerHTML=html;
-  document.getElementById('newsVerified').innerText=`${noticias.length} titulares • Fuente: ESPN • ${traducido} • Solo titular + resumen corto + enlace a la original.`;
-}
-async function cargarNoticias(soloFondo=false){
-  // 1. Si hay caché de este idioma, pinta al instante (sin esperar)
-  if(!soloFondo){
-    let cacheN = leerCache('gz_news_'+idioma, 60);
-    if(cacheN && cacheN.length){ pintarNoticias(cacheN); }
-    else pintarSkeletonNoticias();
-  }
-  // 2. Descarga en segundo plano
+async function cargarNoticias(){
   let noticias=[];let cfg=IDIOMAS[idioma];
   for(let code of Object.keys(LIGAS)){
     try{
@@ -545,16 +498,22 @@ async function cargarNoticias(soloFondo=false){
       if(n.desc) n.desc=await traducirTexto(n.descOriginal, idioma);
     }
   }
-  if(!noticias.length) return; // si falla, deja la caché puesta, no la borra
-  guardarCache('gz_news_'+idioma, noticias);
-  pintarNoticias(noticias);
+  const box=document.getElementById('newsContent');
+  if(!noticias.length){box.innerHTML='<p style="color:#666;font-family:Georgia,serif">Sin noticias verificadas.</p>';return;}
+  let main=noticias[0];let side=noticias[1];let resto=noticias.slice(2);
+  let leer={es:"Leer en la fuente →",ca:"Llegir a la font →",en:"Read at source →",fr:"Lire à la source →",de:"Quelle lesen →"}[idioma];
+  let traducido={es:"Traducción automática de GOALZONE",ca:"Traducció automàtica de GOALZONE",en:"Automatic translation by GOALZONE",fr:"Traduction automatique par GOALZONE",de:"Automatische Übersetzung von GOALZONE"}[idioma];
+  let html='<div class="news-grid">';
+  html+=`<div class="news-main"><a href="${main.enlace}" target="_blank" rel="noopener">${main.img?`<img src="${main.img}" alt="">`:''}<div class="news-meta"><b>E</b> ${main.fuente} • ${tiempoHace(main.fecha)}</div><h3>${main.titulo}</h3>${main.desc?`<p>${main.desc}</p>`:''}<div class="news-meta">${main.autor} | ${leer}</div></a></div>`;
+  if(side){html+=`<div class="news-side"><a href="${side.enlace}" target="_blank" rel="noopener">${side.img?`<img src="${side.img}" alt="">`:''}<div class="news-meta"><b>E</b> ${side.fuente} • ${tiempoHace(side.fecha)}</div><h3>${side.titulo}</h3>${side.desc?`<p>${side.desc}</p>`:''}<div class="news-meta">${side.autor} | ${leer}</div></a></div>`;}
+  html+='</div>';
+  if(resto.length){html+='<div class="news-list">';resto.forEach(n=>{html+=`<div class="news-item"><a href="${n.enlace}" target="_blank" rel="noopener"><div class="news-meta"><b>E</b> ${n.fuente} • ${tiempoHace(n.fecha)}</div><h4>${n.titulo}</h4>${n.desc?`<p>${n.desc}</p>`:''}<div class="news-meta">${n.autor} | ${leer}</div></a></div>`;});html+='</div>';}
+  box.innerHTML=html;
+  document.getElementById('newsVerified').innerText=`${noticias.length} titulares • Fuente: ESPN • ${traducido} • Solo titular + resumen corto + enlace a la original.`;
 }
-// NUEVO: arranque instantáneo
-cambiarIdioma(idioma); // esto ya pinta caché + skeleton y lanza descarga
-cargarLive();
-setInterval(()=>cargarLive(true),60000);
-setInterval(()=>cargarNoticias(true),600000);
-setInterval(ponerFecha,60000);
+cambiarIdioma(idioma);
+cargarLive();cargarNoticias();
+setInterval(cargarLive,60000);setInterval(cargarNoticias,600000);setInterval(ponerFecha,60000);
 </script>
 </body>
 </html>
